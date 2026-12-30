@@ -1,0 +1,1842 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1D27">
+<meta name="color-scheme" content="dark">
+<title>타로 카드 보드</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230B1D27' stroke='%23D6B067' stroke-width='2'/%3E%3Cpath d='M16 7l2 7 7 2-7 2-2 7-2-7-7-2 7-2z' fill='%23F5DC9B'/%3E%3C/svg%3E">
+<style>
+/* ============================================================================
+   타로 카드 보드 — own-look
+   ----------------------------------------------------------------------------
+   이 페이지가 휴대폰 밖에서 무엇일 수 있는지, 세 가지를 먼저 놓고 골랐다.
+   1) "미드나잇 벨벳 리딩 테이블" — 강의장 조명을 낮추고 펼친 짙은 벨벳 테이블.
+      인디고-에메랄드 천(#0B1D27~#06101A), 그 위로 황동 이중 테두리와
+      아이보리 양피지 카드. 카드가 천 위에 놓인 사물처럼 보이고, 스무 장이
+      한눈에 들어오며, 프로젝터에서도 대비가 살아 있다.
+   2) "천문대 성도(星圖)" — 네이비 도면에 별자리 선과 시안 격자. 정교하지만
+      앱 화면 같고, 사람이 카드를 뽑는 의식의 온기가 사라진다.
+   3) "빈티지 점술관" — 세피아·보라에 과한 장식. 무대 소품처럼 보여서
+      기업 워크숍에 그대로 쓰기 어렵다.
+   → 최종: 1) 미드나잇 벨벳 리딩 테이블.
+   - 바탕: 짙은 인디고-에메랄드 벨벳 한 장. 직조 결(미세한 대각선)과 중앙의
+     옅은 초록 빛, 화면 가장자리의 황동 이중 액자.
+   - 카드 뒷면: 황동 프레임 + 천구의(天球儀) 장미 문양 + 크게 읽히는 번호.
+     강당 맨 뒤에서도 번호를 부를 수 있게 번호가 주인공이다.
+   - 카드 앞면: 따뜻한 양피지(#F7F0DE) 위 잉크 선화. 로마 숫자·한글 이름·
+     영문 이름. 역방향은 그림만 180° 돌리고 '역방향' 표찰을 붙인다.
+   - 해석은 벨벳 위에 놓인 짙은 패널에서 읽는다. 카드만 빛을 받은 것처럼.
+   - 색 대비: 본문 #F1E7D2 / #08161F = 15:1, 보조 #A9B8BF = 7.6:1,
+     양피지 위 잉크 #2A2118 = 14:1, 금 #F5DC9B / #0B1D27 = 11:1.
+   - 글꼴: 제목·카드 이름 Hahmlet, 숫자·로마숫자 Bodoni Moda, 본문 Pretendard.
+   ========================================================================== */
+:root{
+  --void:#050B11;
+  --felt:#0B1D27;
+  --felt-2:#09161F;
+  --felt-3:#06101A;
+  --indigo:#14293A;
+  --gold:#D6B067;
+  --gold-hi:#F5DC9B;
+  --gold-deep:#8E6A30;
+  --text:#F1E7D2;
+  --text-2:#D8CFB8;
+  --muted:#A9B8BF;
+  --ivory:#F7F0DE;
+  --ink:#2A2118;
+  --ink-2:#5B4A33;
+  --ink-gold:#7A5718;
+  --wine:#6E2A26;
+  --font-d:'Hahmlet','Bodoni Moda',Georgia,serif;
+  --font-n:'Bodoni Moda','Hahmlet',Georgia,serif;
+  --font-b:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --line:rgba(214,176,103,.26);
+  --line-2:rgba(214,176,103,.46);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+html{background:var(--void)}
+body{
+  margin:0;height:100vh;height:100dvh;overflow:hidden;
+  font-family:var(--font-b);color:var(--text);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  user-select:none;-webkit-user-select:none;
+  background:
+    radial-gradient(120% 92% at 50% -12%, #173B4B 0%, #0E2733 32%, #08161F 64%, #050B11 100%);
+  -webkit-tap-highlight-color:transparent;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(52% 44% at 50% 52%, rgba(32,116,100,.20) 0%, rgba(32,116,100,0) 72%),
+    radial-gradient(70% 55% at 50% 112%, rgba(214,176,103,.07), transparent 72%);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.015) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.055) 0 1px, transparent 1px 3px);
+}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ── 앱 · 테이블 액자 ─────────────────────────────────────────────────── */
+.app{
+  position:relative;z-index:1;height:100vh;height:100dvh;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.app::before,.app::after{
+  content:"";position:fixed;pointer-events:none;z-index:2;border-radius:clamp(10px,1.6vh,20px);
+}
+.app::before{inset:clamp(6px,1.4vh,16px);border:1px solid rgba(214,176,103,.24)}
+.app::after{inset:calc(clamp(6px,1.4vh,16px) + 4px);border:1px solid rgba(214,176,103,.10)}
+
+/* ── 상단 바 ──────────────────────────────────────────────────────────── */
+.bar{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:clamp(8px,1.5vh,18px) clamp(12px,2vw,30px) 6px;
+}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto;min-width:0}
+.brand svg{width:clamp(20px,2.6vh,28px);height:auto;flex:0 0 auto;color:var(--gold-hi)}
+.brand h1{
+  margin:0;font-family:var(--font-d);font-weight:700;letter-spacing:.01em;
+  font-size:clamp(15px,2vh,23px);color:#F7EAC8;white-space:nowrap;
+}
+.acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+.btn{
+  appearance:none;-webkit-appearance:none;font-family:var(--font-b);font-weight:700;
+  font-size:clamp(11.5px,1.45vh,14px);line-height:1.1;letter-spacing:.01em;
+  color:#F1E2BC;background:linear-gradient(180deg,rgba(31,58,76,.86),rgba(12,28,38,.92));
+  border:1px solid var(--line-2);border-radius:9px;
+  padding:.56em .82em;cursor:pointer;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 6px rgba(0,0,0,.32);
+  transition:border-color .16s,color .16s,box-shadow .16s,background .16s,transform .06s;
+}
+.btn:hover{border-color:var(--gold-hi);color:#FFF4D6;box-shadow:0 0 14px rgba(245,220,155,.18),inset 0 1px 0 rgba(255,255,255,.08)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.btn.primary{
+  color:#241A0B;background:linear-gradient(180deg,#F8E5AE 0%,#E4C079 55%,#C79B4B 100%);
+  border-color:#FFEBB8;box-shadow:0 3px 14px rgba(227,189,116,.3),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn.primary:hover{color:#1D1408;box-shadow:0 3px 20px rgba(245,220,155,.42),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.ghost{background:rgba(8,20,28,.5);color:#D7C8A4;border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+
+/* ── 설정 줄 ──────────────────────────────────────────────────────────── */
+.controls{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;
+  flex-wrap:wrap;padding:2px clamp(12px,2vw,30px) clamp(4px,.9vh,10px);
+}
+.seg{
+  display:inline-flex;align-items:center;gap:2px;padding:2px;
+  background:rgba(6,17,24,.62);border:1px solid var(--line);border-radius:999px;
+}
+.seg button{
+  appearance:none;-webkit-appearance:none;border:0;background:none;font-family:var(--font-b);
+  font-size:clamp(11px,1.35vh,13px);font-weight:600;color:#C6BDA6;cursor:pointer;
+  padding:.46em .78em;border-radius:999px;line-height:1.1;white-space:nowrap;
+  transition:background .16s,color .16s;
+}
+.seg button:hover{color:#F6E9C6}
+.seg button.on{
+  background:linear-gradient(180deg,#EAD08C,#C79B4B);color:#22180A;font-weight:800;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+}
+.seg button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:1px}
+.seg.themes{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg.themes::-webkit-scrollbar{display:none}
+.hint{
+  font-size:clamp(10px,1.2vh,11.5px);color:var(--muted);letter-spacing:.02em;
+  white-space:nowrap;padding-left:4px;
+}
+.hint b{color:#D9C9A2;font-weight:700}
+
+/* ── 보드 ─────────────────────────────────────────────────────────────── */
+.board-wrap{
+  position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;
+  padding:clamp(6px,1.2vh,14px) clamp(10px,1.8vw,26px);
+}
+.board{
+  display:flex;flex-wrap:wrap;align-content:center;justify-content:center;
+  gap:var(--gap,10px);width:100%;max-height:100%;
+}
+
+/* ── 카드 (3D) ────────────────────────────────────────────────────────── */
+.card{
+  position:relative;flex:0 0 auto;width:var(--cw,120px);aspect-ratio:.615;
+  padding:0;border:0;background:none;font:inherit;color:inherit;text-align:inherit;
+  cursor:pointer;perspective:1200px;-webkit-tap-highlight-color:transparent;outline:none;
+  animation:dealIn .46s cubic-bezier(.2,.72,.3,1) both;
+  animation-delay:calc(var(--i,0) * 14ms);
+}
+@keyframes dealIn{
+  from{opacity:0;transform:translateY(-16px) rotate(-4deg) scale(.93)}
+  to{opacity:1;transform:none}
+}
+.card .inner{
+  position:absolute;inset:0;display:block;border-radius:calc(var(--cw) * .055);
+  transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform;
+  transition:transform .62s cubic-bezier(.2,.72,.26,1);
+}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;display:block;overflow:hidden;
+  border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transform:translateZ(0);
+}
+.face.front{transform:rotateY(180deg)}
+
+/* 뒷면 — 황동 프레임 · 천구 문양 · 큰 번호 */
+.face.back{
+  border:1px solid rgba(214,176,103,.5);
+  background:
+    radial-gradient(58% 46% at 50% 44%, rgba(214,176,103,.16), rgba(214,176,103,0) 72%),
+    linear-gradient(164deg,#17303F 0%,#0D2130 46%,#081119 100%);
+  box-shadow:0 calc(var(--cw) * .028) calc(var(--cw) * .075) rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);
+  transition:border-color .16s,box-shadow .16s,filter .16s;
+}
+.bk-line{position:absolute;inset:5.5%;border:calc(var(--cw) * .008 + .45px) solid rgba(214,176,103,.58);border-radius:calc(var(--cw) * .03)}
+.bk-line::after{content:"";position:absolute;inset:calc(var(--cw) * .04);border:.5px solid rgba(214,176,103,.3);border-radius:calc(var(--cw) * .022)}
+.bk-rose{position:absolute;left:50%;top:50%;width:92%;height:92%;transform:translate(-50%,-50%);opacity:.32;pointer-events:none}
+.bk-num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-n);font-weight:700;line-height:1;letter-spacing:-.01em;
+  font-size:max(22px,calc(var(--cw) * .43));
+  background:linear-gradient(180deg,#FFF6DA 0%,#F2D08A 44%,#BE8C3D 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 calc(var(--cw) * .012) calc(var(--cw) * .016) rgba(0,0,0,.8)) drop-shadow(0 0 calc(var(--cw) * .07) rgba(240,200,120,.24));
+  pointer-events:none;
+}
+.bk-gem{position:absolute;width:calc(var(--cw) * .028 + 1px);height:calc(var(--cw) * .028 + 1px);background:linear-gradient(135deg,#FFEDBE,#B9883C);transform:rotate(45deg);box-shadow:0 0 5px rgba(255,222,150,.4)}
+.bk-gem.tl{left:4%;top:4%}.bk-gem.tr{right:4%;top:4%}.bk-gem.bl{left:4%;bottom:4%}.bk-gem.br{right:4%;bottom:4%}
+.card:not(.flipped):hover .face.back{border-color:rgba(245,220,155,.9);box-shadow:0 0 0 1px rgba(245,220,155,.28),0 0 26px rgba(240,200,120,.2),0 calc(var(--cw) * .028) calc(var(--cw) * .075) rgba(0,0,0,.55)}
+.card:focus-visible .face.back{box-shadow:0 0 0 2px var(--gold-hi),0 0 24px rgba(245,220,155,.35)}
+
+/* 앞면 — 양피지 · 잉크 선화 */
+.tarot{
+  position:relative;display:flex;flex-direction:column;align-items:center;
+  width:var(--cw,120px);aspect-ratio:.615;overflow:hidden;
+  background:linear-gradient(158deg,#FCF7EA 0%,#F6EDD7 44%,#E9DABC 100%);
+  border:1px solid rgba(122,92,42,.5);border-radius:calc(var(--cw) * .05);
+  color:var(--ink);font-family:var(--font-b);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.6);
+}
+.face.tarot{position:absolute;inset:0;width:auto;height:auto;aspect-ratio:auto;border-radius:inherit}
+/* 양피지 결 */
+.tarot::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:
+    radial-gradient(110% 80% at 20% 0%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),
+    repeating-linear-gradient(92deg, rgba(140,110,60,.035) 0 1px, transparent 1px 4px);
+}
+.t-frame{position:absolute;inset:calc(var(--cw) * .032);border:calc(var(--cw) * .007 + .4px) solid rgba(154,118,56,.55);border-radius:calc(var(--cw) * .012);pointer-events:none}
+.t-frame::after{content:"";position:absolute;inset:calc(var(--cw) * .038);border:.5px solid rgba(154,118,56,.32);border-radius:calc(var(--cw) * .006)}
+.t-num{
+  position:relative;z-index:2;font-family:var(--font-n);font-weight:700;letter-spacing:.1em;
+  font-size:max(7px,calc(var(--cw) * .072));color:var(--ink-gold);
+  padding:calc(var(--cw) * .075) 0 0;line-height:1;
+}
+.t-art{position:relative;z-index:1;flex:1 1 auto;width:100%;min-height:0;display:flex;align-items:center;justify-content:center;padding:calc(var(--cw) * .02) calc(var(--cw) * .05) 0}
+.t-art svg{width:100%;height:100%;overflow:visible;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.tarot.rev .t-art svg{transform:rotate(180deg)}
+.t-name{
+  position:relative;z-index:2;font-family:var(--font-d);font-weight:700;color:#241B12;
+  font-size:max(8.4px,calc(var(--cw) * .102));line-height:1.1;letter-spacing:-.02em;
+  padding:0 calc(var(--cw) * .04);text-align:center;white-space:normal;word-break:keep-all;max-width:100%;
+}
+.t-en{
+  position:relative;z-index:2;font-family:var(--font-b);font-weight:600;color:#6B5A3F;
+  font-size:max(4.2px,calc(var(--cw) * .048));letter-spacing:.12em;line-height:1.25;
+  padding:calc(var(--cw) * .015) 0 calc(var(--cw) * .07);text-align:center;white-space:nowrap;
+}
+.t-rev{
+  position:absolute;z-index:3;left:calc(var(--cw) * .05);top:calc(var(--cw) * .055);
+  background:var(--wine);color:#FCEFD2;font-weight:800;letter-spacing:.02em;
+  font-size:max(6px,calc(var(--cw) * .052));line-height:1;
+  padding:.28em .4em;border-radius:calc(var(--cw) * .012);
+  box-shadow:0 1px 3px rgba(0,0,0,.28);
+}
+/* 3장 뽑기 자리 표찰 — 카드 아래쪽에 붙는 금색 라벨 */
+.stamp{
+  position:absolute;z-index:4;left:0;right:0;bottom:0;height:calc(var(--cw) * .152);
+  display:none;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#F8E6B4 0%,#E0BC72 60%,#CFA455 100%);
+  color:#241A0B;font-family:var(--font-b);font-weight:800;
+  font-size:max(6.5px,calc(var(--cw) * .075));line-height:1;letter-spacing:.02em;
+  border-top:1px solid rgba(255,246,214,.95);
+  border-radius:0 0 calc(var(--cw) * .05) calc(var(--cw) * .05);
+  box-shadow:0 -3px 10px rgba(0,0,0,.3);
+  white-space:nowrap;pointer-events:none;
+}
+.card.stamped .stamp{display:flex;animation:stampIn .34s cubic-bezier(.2,1.3,.4,1) both}
+.card.stamped .t-en{visibility:hidden}
+@keyframes stampIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card.stamped .face.front{box-shadow:0 0 0 2px rgba(245,220,155,.9),0 0 30px rgba(245,220,155,.28),inset 0 0 0 .5px rgba(255,255,255,.6)}
+.card.stamped .bk-num{filter:drop-shadow(0 0 10px rgba(245,220,155,.5))}
+
+/* ── 3장 해석 보기 버튼 ───────────────────────────────────────────────── */
+.spread-cta{
+  position:absolute;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:20;display:flex;gap:8px;animation:ctaIn .3s ease both;
+}
+.spread-cta[hidden]{display:none}
+@keyframes ctaIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* ── 하단 ─────────────────────────────────────────────────────────────── */
+.foot{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  padding:2px 0 calc(6px + env(safe-area-inset-bottom));
+  font-size:clamp(9.5px,1.1vh,11px);letter-spacing:.18em;color:rgba(214,176,103,.72);
+}
+
+/* ── 해석 패널 ────────────────────────────────────────────────────────── */
+.sheet{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,26px)}
+.sheet[hidden]{display:none}
+.sheet-scrim{position:absolute;inset:0;background:radial-gradient(90% 90% at 50% 45%,rgba(4,12,18,.78),rgba(2,6,10,.92));backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.panel{
+  position:relative;width:min(780px,100%);max-height:min(92vh,940px);overflow-y:auto;overscroll-behavior:contain;
+  border:1px solid rgba(214,176,103,.55);border-radius:clamp(14px,2vh,20px);
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(32,116,100,.16), transparent 70%),
+    linear-gradient(168deg,#102835 0%,#0A1A24 52%,#07121A 100%);
+  box-shadow:0 30px 90px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.07),0 0 70px rgba(214,176,103,.1);
+  padding:clamp(18px,3.2vh,34px) clamp(16px,3vw,38px) calc(clamp(18px,3.2vh,30px) + env(safe-area-inset-bottom));
+  animation:panelIn .3s cubic-bezier(.2,.8,.3,1) both;
+}
+.panel.wide{width:min(1020px,100%)}
+.panel.narrow{width:min(580px,100%)}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.panel-x{
+  position:absolute;top:clamp(10px,1.6vh,16px);right:clamp(10px,1.6vh,16px);z-index:5;
+  width:36px;height:36px;display:grid;place-items:center;padding:0;cursor:pointer;
+  border:1px solid var(--line-2);border-radius:50%;background:rgba(8,20,28,.72);color:#D8C8A4;
+  transition:border-color .16s,color .16s;
+}
+.panel-x:hover{border-color:var(--gold-hi);color:#FFF3D4}
+.panel-x svg{width:15px;height:15px}
+.panel-title{margin:0;font-family:var(--font-d);font-weight:700;color:#F8E9C4;font-size:clamp(19px,3vh,26px);letter-spacing:.01em}
+.panel-sub{margin:6px 0 0;font-size:clamp(12px,1.6vh,13.5px);color:var(--muted);line-height:1.5}
+
+/* 한 장 해석 */
+.rd-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2.4vw,26px);align-items:center;padding-right:34px}
+.rd-card{--cw:clamp(118px,17vw,168px);display:flex;justify-content:center}
+.rd-meta{min-width:0}
+.rd-pos{font-size:clamp(11.5px,1.5vh,13px);font-weight:700;color:var(--gold);letter-spacing:.04em;margin-bottom:4px}
+.rd-titlerow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.rd-title{margin:0;font-family:var(--font-d);font-weight:700;font-size:clamp(24px,4vh,34px);line-height:1.1;color:#FBF0D4}
+.rd-rev{
+  font-family:var(--font-b);font-weight:800;font-size:clamp(10px,1.3vh,11.5px);line-height:1;
+  letter-spacing:.02em;color:#FCEFD2;background:var(--wine);border:1px solid rgba(252,239,210,.28);
+  padding:.34em .5em;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.3);
+}
+.rd-en{margin-top:4px;font-family:var(--font-b);font-size:clamp(9.5px,1.2vh,11px);letter-spacing:.22em;color:#9FAEAF}
+.rd-kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rd-kw span{
+  font-size:clamp(11.5px,1.5vh,13px);font-weight:600;color:#F0DCA8;
+  border:1px solid rgba(214,176,103,.42);border-radius:999px;padding:.3em .72em;line-height:1.2;
+}
+.rd-kw span.rev{color:#F3CDBE;border-color:rgba(190,120,100,.5)}
+.rd-body{margin-top:clamp(16px,2.6vh,26px);border-top:1px solid rgba(214,176,103,.2);padding-top:clamp(14px,2.2vh,22px)}
+.rd-theme{font-size:clamp(11.5px,1.4vh,12.5px);font-weight:700;color:var(--gold);letter-spacing:.06em;margin-bottom:8px}
+.rd-text{margin:0;font-size:clamp(14.5px,2.05vh,17px);line-height:1.78;color:#EEE3CB;word-break:keep-all}
+.rd-q{margin-top:clamp(16px,2.4vh,24px);padding:clamp(11px,1.8vh,16px) clamp(12px,2vw,18px);border-left:2px solid var(--gold);background:rgba(214,176,103,.07);border-radius:0 10px 10px 0}
+.rd-q span{display:block;font-size:clamp(10.5px,1.3vh,11.5px);font-weight:700;letter-spacing:.12em;color:var(--gold);margin-bottom:5px}
+.rd-q p{margin:0;font-size:clamp(13.5px,1.85vh,15.5px);line-height:1.7;color:#F4E6C4;word-break:keep-all}
+.rd-themes{display:flex;flex-wrap:wrap;gap:6px;margin-top:clamp(14px,2.2vh,20px)}
+.chip{
+  appearance:none;font-family:var(--font-b);font-size:clamp(11.5px,1.45vh,13px);font-weight:600;
+  color:#C9BFA6;background:rgba(6,18,26,.55);border:1px solid var(--line);border-radius:999px;
+  padding:.42em .8em;cursor:pointer;line-height:1.1;
+}
+.chip:hover{color:#F6E9C6;border-color:var(--line-2)}
+.chip.on{background:linear-gradient(180deg,#EAD08C,#C79B4B);color:#22180A;border-color:#F7E3B0;font-weight:800}
+.panel-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:clamp(18px,2.8vh,26px);justify-content:flex-end}
+
+/* 3장 스프레드 */
+.sp-head{padding-right:36px}
+.sp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,20px);justify-items:center;margin:clamp(16px,2.6vh,24px) auto 0;max-width:760px}
+.sp-item{--cw:clamp(84px,11.5vw,146px);display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.sp-label{font-size:clamp(11px,1.45vh,12.5px);font-weight:800;color:#241A0B;background:linear-gradient(180deg,#F3DFA8,#CFA657);border-radius:999px;padding:.24em .7em;line-height:1.2;letter-spacing:.02em}
+.sp-name{font-family:var(--font-d);font-weight:700;font-size:clamp(12.5px,1.7vh,15px);color:#F3E6C4;text-align:center;line-height:1.3}
+.sp-name em{font-style:normal;font-family:var(--font-b);font-weight:700;font-size:.72em;color:#F0C7B6;letter-spacing:.02em}
+.sp-item.hi .tarot{box-shadow:0 0 0 2px var(--gold-hi),0 0 26px rgba(245,220,155,.3)}
+.sp-divider{display:flex;align-items:center;gap:12px;margin-top:clamp(20px,3vh,30px);color:var(--gold);font-size:clamp(11.5px,1.45vh,12.5px);font-weight:700;letter-spacing:.04em}
+.sp-divider::before,.sp-divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(214,176,103,.42))}
+.sp-divider::after{transform:scaleX(-1)}
+.sp-reads{margin-top:clamp(10px,1.6vh,16px);display:flex;flex-direction:column;gap:clamp(12px,2vh,18px)}
+.sp-read{border-top:1px solid rgba(214,176,103,.18);padding-top:clamp(10px,1.6vh,14px)}
+.sp-read.hi{background:rgba(214,176,103,.06);border-radius:10px;padding:clamp(10px,1.6vh,14px)}
+.sp-read h3{margin:0 0 8px;font-family:var(--font-d);font-size:clamp(14px,1.95vh,16.5px);font-weight:700;color:#F6E7C2;line-height:1.3;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sp-read h3 span{font-family:var(--font-b);font-size:.8em;font-weight:800;color:#22180A;background:linear-gradient(180deg,#F3DFA8,#CFA657);border-radius:999px;padding:.16em .6em}
+.sp-read h3 em{font-style:normal;font-family:var(--font-b);font-size:.72em;font-weight:700;color:#F0C7B6}
+.sp-read p{margin:8px 0 0;font-size:clamp(13.5px,1.9vh,15.5px);line-height:1.75;color:#E6DBC2;word-break:keep-all}
+.sp-flow{margin-top:clamp(18px,2.8vh,26px);padding:clamp(13px,2.2vh,18px);border:1px solid rgba(214,176,103,.3);border-radius:12px;background:rgba(214,176,103,.05)}
+.sp-flow h3{margin:0 0 7px;font-family:var(--font-d);font-size:clamp(14px,1.95vh,16px);color:var(--gold-hi);font-weight:700}
+.sp-flow p{margin:0;font-size:clamp(13.5px,1.9vh,15.5px);line-height:1.75;color:#F0E4C8;word-break:keep-all}
+
+/* 기록 */
+.log-list{display:flex;flex-direction:column;margin-top:clamp(14px,2.4vh,22px)}
+.log-row{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline;
+  padding:11px 2px;border-bottom:1px solid rgba(214,176,103,.14);
+  font-size:clamp(12.5px,1.65vh,14px);color:#E7DCC3;
+}
+.log-when{color:var(--muted);font-size:.9em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.log-cards{min-width:0;line-height:1.5;word-break:keep-all}
+.log-cards em{font-style:normal;color:#EFC3B2;font-size:.85em}
+.log-theme{color:var(--gold);font-size:.86em;white-space:nowrap}
+.log-empty{color:var(--muted);padding:26px 0;text-align:center;font-size:14px;line-height:1.7}
+
+/* 토스트 */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+  z-index:120;max-width:min(88vw,460px);
+  background:rgba(10,24,33,.96);border:1px solid var(--line-2);border-radius:999px;
+  color:#F4E8CB;font-size:clamp(12px,1.6vh,13.5px);font-weight:600;line-height:1.35;
+  padding:.6em 1.1em;box-shadow:0 10px 30px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── 좁은 화면 ────────────────────────────────────────────────────────── */
+@media (max-width:640px){
+  .bar{padding:9px 12px 4px;gap:8px}
+  .brand h1{font-size:15px}
+  .acts{gap:5px;margin-left:auto}
+  .btn{padding:.52em .66em;font-size:11.5px}
+  .controls{gap:6px;padding:2px 10px 6px}
+  .seg button{padding:.44em .62em;font-size:11px}
+  .hint{display:none}
+  .foot{padding-bottom:calc(5px + env(safe-area-inset-bottom));font-size:9.5px}
+  .rd-head{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding-right:0;gap:14px}
+  .rd-meta{display:flex;flex-direction:column;align-items:center}
+  .rd-meta .rd-kw{justify-content:center}
+  .rd-body{margin-top:18px}
+  .sp-cards{gap:8px}
+  .sp-item{--cw:clamp(78px,25vw,110px)}
+  .log-row{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"when theme" "cards cards";gap:4px 10px}
+  .log-when{grid-area:when}.log-theme{grid-area:theme;text-align:right}.log-cards{grid-area:cards}
+}
+@media (max-width:359px){
+  .t-en{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .card{animation:none}
+  .card .inner{transition-duration:.01ms}
+  .panel,.spread-cta{animation:none}
+  .t-art svg{transition:none}
+}
+</style>
+
+<!-- PWA: 홈 화면 설치 (타로 카드 보드) -->
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="타로 보드">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<!-- 웹 폰트(온라인일 때 Hahmlet · Bodoni Moda · Pretendard; 오프라인이면 내장 대체 글꼴) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700;800&amp;family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700&amp;display=swap" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin="anonymous">
+<style id="pwa-safe-area">
+/* 홈 화면 앱(standalone)에서 상태 표시줄·노치 안전 영역을 비켜 앉힌다. 일반 브라우저에서는 env()=0이라 변화 없음. */
+.bar{padding-top:calc(clamp(8px,1.5vh,18px) + env(safe-area-inset-top));
+  padding-left:calc(clamp(12px,2vw,30px) + env(safe-area-inset-left));
+  padding-right:calc(clamp(12px,2vw,30px) + env(safe-area-inset-right));}
+.controls{padding-left:calc(clamp(12px,2vw,30px) + env(safe-area-inset-left));
+  padding-right:calc(clamp(12px,2vw,30px) + env(safe-area-inset-right));}
+.board-wrap{padding-left:calc(clamp(10px,1.8vw,26px) + env(safe-area-inset-left));
+  padding-right:calc(clamp(10px,1.8vw,26px) + env(safe-area-inset-right));}
+@media (display-mode:standalone){
+  .app::before{top:calc(clamp(6px,1.4vh,16px) + env(safe-area-inset-top))}
+  .app::after{top:calc(clamp(6px,1.4vh,16px) + env(safe-area-inset-top) + 4px)}
+}
+</style>
+</head>
+<body>
+
+<!-- 그림 창고: 22장 메이저 아르카나 선화 + 카드 뒷면 천구 문양 -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="bk-rose" viewBox="0 0 100 150">
+    <g fill="none" stroke="#D6B067">
+      <circle cx="50" cy="75" r="36" stroke-width=".55" opacity=".7"/>
+      <circle cx="50" cy="75" r="27" stroke-width="1.1"/>
+      <circle cx="50" cy="75" r="19" stroke-width=".7"/>
+      <circle cx="50" cy="75" r="6" stroke-width="1"/>
+      <path d="M50 39v72M23 53l54 44M77 53L23 97M14 75h72" stroke-width=".9"/>
+      <path d="M50 49l6 20 20 6-20 6-6 20-6-20-20-6 20-6z" stroke-width=".85"/>
+      <path d="M50 15v9M50 126v9M10 75h9M81 75h9" stroke-width="1"/>
+      <path d="M50 60l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" stroke-width=".6" opacity=".8"/>
+    </g>
+    <g fill="#D6B067">
+      <circle cx="50" cy="16" r="1.5"/><circle cx="50" cy="134" r="1.5"/>
+      <circle cx="11" cy="75" r="1.5"/><circle cx="89" cy="75" r="1.5"/>
+      <circle cx="26" cy="42" r="1"/><circle cx="74" cy="42" r="1"/>
+      <circle cx="26" cy="108" r="1"/><circle cx="74" cy="108" r="1"/>
+    </g>
+  </symbol>
+
+  <!-- 0 바보 -->
+  <symbol id="arc-0" viewBox="0 0 120 140">
+    <circle cx="88" cy="26" r="11" fill="#EFD49A" stroke="#B08A3E" stroke-width="2"/>
+    <g stroke="#B08A3E" stroke-width="1.6" stroke-linecap="round">
+      <path d="M88 9v-5M88 48v-5M70 26h-5M111 26h-5M75 13l-4-4M101 13l4-4M75 39l-4 4M101 39l4 4"/>
+    </g>
+    <g fill="none" stroke="#2B2119" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 126h50l28-20" stroke-width="2.6"/>
+      <path d="M10 133h38" stroke-width="1.4" opacity=".45"/>
+      <circle cx="44" cy="80" r="6.5" fill="#F7F0DE" stroke-width="2.2"/>
+      <path d="M44 87c-8 4-13 15-14 29h30c-2-14-8-25-16-29z" fill="#EFE3C8" stroke-width="2.2"/>
+      <path d="M50 95l14-9" stroke-width="2.2"/>
+      <path d="M52 98l30-32" stroke-width="2.2"/>
+      <path d="M80 64l13-2-2 15-13 2z" fill="#B08A3E" stroke="#B08A3E" stroke-width="1.2"/>
+      <path d="M82 62l1-5" stroke="#B08A3E" stroke-width="1.6"/>
+      <path d="M38 116l-5 10M52 116l4 9" stroke-width="2.2"/>
+      <path d="M18 112c3-4 7-4 10 0" stroke="#B08A3E" stroke-width="1.4"/>
+    </g>
+  </symbol>
+
+  <!-- I 마법사 -->
+  <symbol id="arc-1" viewBox="0 0 120 140">
+    <g fill="none" stroke="#2B2119" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M60 30c-5-8-15-8-15 0s10 8 15 0 15-8 15 0-10 8-15 0" stroke="#B08A3E" stroke-width="2.1"/>
+      <circle cx="60" cy="50" r="7" fill="#F7F0DE" stroke-width="2.2"/>
+      <path d="M51 57h18l6 52H45z" fill="#EFE3C8" stroke-width="2.2"/>
+      <path d="M60 58v50" stroke="#B08A3E" stroke-width="1.1"/>
+      <path d="M67 64l17-15" stroke-width="2.4"/>
+      <path d="M84 49l9-11" stroke="#B08A3E" stroke-width="2.6"/>
+      <path d="M95 33l2-5M99 29l5-2" stroke="#B08A3E" stroke-width="1.4"/>
+      <path d="M53 66l-12 12" stroke-width="2.4"/>
+      <path d="M22 118h76M28 118v14M92 118v14" stroke-width="2.2"/>
+      <path d="M33 107h10v4a5 5 0 0 1-10 0z" fill="#EFD49A" stroke="#B08A3E" stroke-width="1.6"/>
+      <path d="M38 115v3M34 118h8" stroke="#B08A3E" stroke-width="1.2"/>
+      <circle cx="60" cy="112" r="5" stroke="#B08A3E" stroke-width="1.6"/>
+      <path d="M60 108.5l1.4 2.8 3.1.4-2.2 2.1.5 3.1-2.8-1.6-2.8 1.6.5-3.1-2.2-2.1 3.1-.4z" fill="#B08A3E" stroke="none"/>
+      <path d="M84 110V102M80 106h8" stroke="#B08A3E" stroke-width="1.8"/>
+    </g>
+  </symbol>
+
+  <!-- II 여사제 -->
+  <symbol id="arc-2" viewBox="0 0 120 140">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <rect x="18" y="40" width="14" height="82" fill="#EFE3C8" stroke="#2B2119" stroke-width="2.2"/>
+      <rect x="12" y="32" width="26" height="9" fill="#EFD49A" stroke="#2B2119" stroke-width="2"/>
+      <rect x="88" y="40" width="14" height="82" fill="#EFE3C8" stroke="#2B2119" stroke-width="2.2"/>
+      <rect x="82" y="32" width="26" height="9" fill="#EFD49A" stroke="#2B2119" stroke-width="2"/>
+      <path d="M32 46c6 15 14 21 28 21s22-6 28-21" fill="#FBF3DF" stroke="#B08A3E" stroke-width="1.6"/>
+      <g fill="#B08A3E" stroke="none">
+        <circle cx="45" cy="55" r="1.7"/><circle cx="53" cy="62" r="1.7"/><circle cx="60" cy="64" r="1.7"/><circle cx="67" cy="62" r="1.7"/><circle cx="75" cy="55" r="1.7"/>
+      </g>
+      <path d="M46 26a14 12 0 0 1 28 0" fill="none" stroke="#B08A3E" stroke-width="2"/>
+      <path d="M60 30v-7" stroke="#B08A3E" stroke-width="1.6"/>
+      <circle cx="46" cy="26" r="2.4" fill="#B08A3E" stroke="none"/><circle cx="74" cy="26" r="2.4" fill="#B08A3E" stroke="none"/>
+      <path d="M73 106c-15 1-24 9-24 15s9 14 24 15c-9-4-14-9-14-15s5-11 14-15z" fill="#D9B463" stroke="#B08A3E" stroke-width="1"/>
+    </g>
+  </symbol>
+
+  <!-- III 여황제 -->
+  <symbol id="arc-3" viewBox="0 0 120 140">
+    <g fill="none" stroke="#2B2119" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 124V70a32 28 0 0 1 64 0v54" stroke="#B08A3E" stroke-width="2.4"/>
+      <path d="M40 124V76a20 17 0 0 1 40 0v48" fill="#FBF3DF" stroke="none"/>
+      <circle cx="60" cy="66" r="7.5" fill="#F7F0DE" stroke-width="2.2"/>
+      <path d="M52 75h16l8 49H44z" fill="#EFE3C8" stroke-width="2.2"/>
+      <path d="M60 79v40" stroke="#B08A3E" stroke-width="1.1"/>
+      <path d="M54 92l-9 8M66 92l9 8" stroke-width="2"/>
+      <g stroke="#B08A3E" stroke-width="1.6">
+        <path d="M22 126c1-15 3-23 7-29M33 126c0-11 1-17 4-22M98 126c-1-15-3-23-7-29M87 126c0-11-1-17-4-22"/>
+        <path d="M26 110l-6-3M28 117l-6-1M94 110l6-3M92 117l6-1M37 111l-5-3M83 111l5-3"/>
+      </g>
+      <path d="M40 50a24 18 0 0 1 40 0" stroke="#B08A3E" stroke-width="1" stroke-dasharray="1 5"/>
+      <g fill="#B08A3E" stroke="none">
+        <circle cx="42" cy="48" r="1.8"/><circle cx="50" cy="42" r="1.8"/><circle cx="60" cy="40" r="2.2"/><circle cx="70" cy="42" r="1.8"/><circle cx="78" cy="48" r="1.8"/>
+      </g>
+    </g>
+  </symbol>
+
+  <!-- IV 황제 -->
+  <symbol id="arc-4" viewBox="0 0 120 140">
+    <g fill="none" stroke="#2B2119" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="38" y="56" width="44" height="68" fill="#EFE3C8" stroke-width="2.2"/>
+      <rect x="34" y="46" width="52" height="11" fill="#EFD49A" stroke-width="2"/>
+      <path d="M34 52c-10-1-11-12-2-14 7-1 10 5 6 9-3 3-7 1-5-3" fill="none" stroke="#B08A3E" stroke-width="2.4"/>
+      <path d="M86 52c10-1 11-12 2-14-7-1-10 5-6 9 3 3 7 1 5-3" fill="none" stroke="#B08A3E" stroke-width="2.4"/>
+      <circle cx="60" cy="74" r="7" fill="#F7F0DE" stroke-width="2.2"/>
+      <path d="M50 70l2-9 8 5 8-5 2 9z" fill="#B08A3E" stroke="#B08A3E" stroke-width="1.2"/>
+      <circle cx="52" cy="61" r="1.8" fill="#EFD49A" stroke="none"/><circle cx="60" cy="58" r="1.8" fill="#EFD49A" stroke="none"/><circle cx="68" cy="61" r="1.8" fill="#EFD49A" stroke="none"/>
+      <path d="M52 82h16l6 42H46z" fill="#EFE3C8" stroke-width="2.2"/>
+      <path d="M60 84v38" stroke="#B08A3E" stroke-width="1.1"/>
+      <path d="M80 94V64" stroke="#B08A3E" stroke-width="2.4"/>
+      <circle cx="80" cy="60" r="4.4" fill="#EFD49A" stroke="#B08A3E" stroke-width="1.5"/>
+      <circle cx="44" cy="102" r="6" fill="#EFD49A" stroke="#B08A3E" stroke-width="1.6"/>
+      <path d="M44 94v-3M40 98h8" stroke="#B08A3E" stroke-width="1.2"/>
+      <path d="M54 96l-8 6M66 96l8 6" stroke-width="2"/>
+    </g>
+  </symbol>
+
+  <!-- V 교황 -->
+  <symbol id="arc-5" viewBox="0 0 120 140">
+    <g fill="none" stroke="#2B2119" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 30v90" stroke-width="2.6"/>
+      <path d="M27 47h26M30 61h20M33 75h14" stroke-width="2.4"/>
+      <path d="M40 30l-6-10 6 5 6-5z" fill="#B08A3E" stroke="#B08A3E" stroke-width="1"/>
+      <circle cx="70" cy="86" r="6.5" stroke="#B08A3E" stroke-width="2.6"/>
+      <path d="M74 90l16 20M85 102l6-2M89 108l6-2" stroke="#B08A3E" stroke-width="2.4"/>
+      <circle cx="98" cy="86" r="6.5" stroke="#B08A3E" stroke-width="2.6"/>
+      <path d="M94 90l-16 20M83 102l-6-2M79 108l-6-2" stroke="#B08A3E" stroke-width="2.4"/>
+    </g>
+  </symbol>
+
+  <!-- VI 연인 -->
+  <symbol id="arc-6" viewBox="0 0 120 140">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="60" cy="26" r="9" fill="#EFD49A" stroke="#B08A3E" stroke-width="2"/>
+      <path d="M51 26c-9-7-18-7-25-2 9 5 18 5 25 2M69 26c9-7 18-7 25-2-9 5-18 5-25 2" fill="#EFD49A" stroke="#B08A3E" stroke-width="1.5"/>
+      <g stroke="#B08A3E" stroke-width="1"><path d="M31 25l-3-3M36 28l-3-3M89 25l3-3M84 28l3-3"/></g>
+      <path d="M20 128V84M100 128V84" stroke="#2B2119" stroke-width="2.2"/>
+      <path d="M20 84c-9-2-12-10-9-17 8 1 13 8 9 17zM20 80c8-4 10-12 7-18-8 1-12 10-7 18z" fill="#DCE3CB" stroke="#4A6350" stroke-width="1.6"/>
+      <path d="M100 84c-8-6-9-16-4-21 7 4 10 14 4 21zM100 78c9 0 14-7 13-13-8-1-14 6-13 13z" fill="#DCE3CB" stroke="#4A6350" stroke-width="1.6"/>
+      <circle cx="50" cy="90" r="6" fill="#F7F0DE" stroke="#2B2119" stroke-width="2"/>
+      <circle cx="70" cy="90" r="6" fill="#F7F0DE" stroke="#2B2119" stroke-width="2"/>
+      <path d="M44 98h12l5 30H39zM64 98h12l5 30H59z" fill="#EFE3C8" stroke="#2B2119" stroke-width="2.2"/>
+      <path d="M56 106h8" stroke="#B08A3E" stroke-width="2.4"/>
+      <path d="M10 130h100" stroke="#2B2119" stroke-width="1.4"/>
+    </g>
+  </symbol>
+
+  <!-- VII 전차 -->
+  <symbol id="arc-7" viewBox="0 0 120 140">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 42a34 24 0 0 1 68 0" fill="#F4E7C6" stroke="#B08A3E" stroke-width="2"/>
+      <path d="M26 42v9M94 42v9" stroke="#B08A3E" stroke-width="1.8"/>
+      <g fill="#B08A3E" stroke="none">
+        <circle cx="60" cy="22" r="1.8"/><circle cx="44" cy="26" r="1.6"/><circle cx="76" cy="26" r="1.6"/><circle cx="34" cy="32" r="1.4"/><circle cx="86" cy="32" r="1.4"/><circle cx="52" cy="18" r="1.2"/><circle cx="68" cy="18" r="1.2"/>
+      </g>
+      <path d="M40 62h40l-5 34H45z" fill="#EFE3C8" stroke="#2B2119" stroke-width="2.2"/>
+      <path d="M60 68l9 9-9 9-9-9z" fill="#B08A3E" stroke="#B08A3E"/>
+      <circle cx="42" cy="110" r="11" fill="#F7F0DE" stroke="#2B2119" stroke-width="2.2"/>
+      <circle cx="78" cy="110" r="11" fill="#F7F0DE" stroke="#2B2119" stroke-width="2.2"/>
+      <g stroke="#B08A3E" stroke-width="1.1">
+        <path d="M42 99v22M31 110h22M34 102l16 16M50 102L34 118M78 99v22M67 110h22M70 102l16 16M86 102L70 118"/>
+      </g>
+      <path d="M18 128h84" stroke="#2B2119" stroke-width="1.4"/>
+      <path d="M22 122c1-6 7-6 9-2l2 4H21zM98 122c-1-6-7-6-9-2l-2 4h12z" fill="#D9B463" stroke="#7B3630" stroke-width=".8"/>
+    </g>
+  </symbol>
+
+  <!-- VIII 힘 -->
+  <symbol id="arc-8" viewBox="0 0 120 140">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M60 30c-4-8-14-8-14 0s10 8 14 0 14-8 14 0-10 8-14 0" stroke="#B08A3E" stroke-width="2.1"/>
+      <g stroke="#D9B463" stroke-width="7">
+        <path d="M60 64V55M60 113v9M37 87h-9M83 87h9M44 71l-6-6M76 71l6-6M44 103l-6 6M76 103l6 6M52 65l-3-8M68 65l3-8M52 109l-3 8M68 109l3 8"/>
+      </g>
+      <circle cx="60" cy="87" r="21" fill="#E3C07A" stroke="#B08A3E" stroke-width="1.6"/>
+      <circle cx="60" cy="87" r="17" fill="#F7F0DE" stroke="#2B2119" stroke-width="2.2"/>
+      <path d="M46 74c-4-6-2-11 4-12 3 4 2 9-4 12M74 74c4-6 2-11-4-12-3 4-2 9 4 12" fill="#F7F0DE" stroke="#2B2119" stroke-width="2"/>
+      <path d="M52 86h5M63 86h5" stroke="#2B2119" stroke-width="2.4"/>
+      <path d="M60 90l-4 5h8z" fill="#2B2119" stroke="none"/>
+      <path d="M55 98c3 2 7 2 10 0" stroke="#2B2119" stroke-width="1.8"/>
+      <path d="M30 126c6-7 14-7 20 0M70 126c6-7 14-7 20 0" stroke="#B08A3E" stroke-width="1.4"/>
+    </g>
+  </symbol>
+
+  <!-- IX 은둔자 -->
+  <symbol id="arc-9" viewBox="0 0 120 140">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 126l24-28 12 14 12-16 20 22 10-6 26 14" fill="none" stroke="#8E7A5A" stroke-width="1.4"/>
+      <path d="M60 44c-10 0-17 10-20 26l-4 54h48l-4-54c-3-16-10-26-20-26z" fill="#3A2C22" stroke="#2B2119" stroke-width="2"/>
+      <path d="M60 56c-5 0-8 4-8 9 0 6 4 10 8 10s8-4 8-10c0-5-3-9-8-9z" fill="#F7F0DE" stroke="#2B2119" stroke-width="1.6"/>
+      <path d="M40 124V66" stroke="#B08A3E" stroke-width="2.4"/>
+      <path d="M40 66c-3-5-1-9 3-10" stroke="#B08A3E" stroke-width="1.8"/>
+      <rect x="74" y="84" width="16" height="21" rx="2" fill="#EFD49A" stroke="#2B2119" stroke-width="2"/>
+      <path d="M82 84v-6" stroke="#2B2119" stroke-width="1.8"/>
+      <path d="M82 89l1.8 4.6 4.6.6-3.4 2.9 1 4.6-4-2.4-4 2.4 1-4.6-3.4-2.9 4.6-.6z" fill="#B08A3E" stroke="none"/>
+      <path d="M70 80l-5-3M94 80l5-3M70 108l-5 3M94 108l5 3" stroke="#B08A3E" stroke-width="1.2"/>
+    </g>
+  </symbol>
+
+  <!-- X 운명의 수레바퀴 -->
+  <symbol id="arc-10" viewBox="0 0 120 140">
+    <g fill="none" stroke="#2B2119" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="60" cy="68" r="34" fill="#EFE3C8" stroke-width="2.6"/>
+      <circle cx="60" cy="68" r="23" stroke="#B08A3E" stroke-width="1.7"/>
+      <circle cx="60" cy="68" r="6" fill="#B08A3E" stroke="#B08A3E"/>
+      <g stroke-width="1.7">
+        <path d="M60 34v68M26 68h68M36 44l48 48M84 44L36 92"/>
+      </g>
+      <g fill="#B08A3E" stroke="none">
+        <circle cx="60" cy="26" r="2.6"/><circle cx="102" cy="68" r="2.6"/><circle cx="60" cy="110" r="2.6"/><circle cx="18" cy="68" r="2.6"/>
+      </g>
+      <path d="M40 104l-8 18M80 104l8 18M28 126h64" stroke-width="2"/>
+      <g stroke="#B08A3E" stroke-width="1.4">
+        <path d="M6 20c4-5 11-5 15 0M96 16c4-5 11-5 15 0M6 38c4-5 11-5 15 0M98 36c4-5 11-5 15 0"/>
+      </g>
+    </g>
+  </symbol>
+
+  <!-- XI 정의 -->
+  <symbol id="arc-11" viewBox="0 0 120 140">
+    <g fill="none" stroke="#2B2119" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M60 24v78" stroke-width="2.6"/>
+      <path d="M50 34h20" stroke-width="2.4"/>
+      <path d="M56.5 38h7l-1.5 52h-4z" fill="#2B2119" stroke="none"/>
+      <path d="M16 62h88" stroke="#B08A3E" stroke-width="2.2"/>
+      <path d="M30 62L17 78M30 62l13 16M90 62L77 78M90 62l13 16" stroke="#B08A3E" stroke-width="1.2"/>
+      <path d="M13 78a17 8 0 0 0 34 0z" fill="#EFD49A" stroke="#B08A3E" stroke-width="1.6"/>
+      <path d="M73 78a17 8 0 0 0 34 0z" fill="#EFD49A" stroke="#B08A3E" stroke-width="1.6"/>
+      <circle cx="60" cy="62" r="4.6" fill="#EFD49A" stroke="#B08A3E" stroke-width="1.4"/>
+      <path d="M52 112h16" stroke="#B08A3E" stroke-width="1.2"/>
+    </g>
+  </symbol>
+
+  <!-- XII 매달린 사람 -->
+  <symbol id="arc-12" viewBox="0 0 120 140">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 42h88" stroke="#2B2119" stroke-width="2.8"/>
+      <path d="M60 42v16" stroke="#2B2119" stroke-width="2.4"/>
+      <path d="M16 42c-5-5-5-11 0-15M104 42c5-5 5-11 0-15" stroke="#4A6350" stroke-width="1.6"/>
+      <path d="M60 58v13" stroke="#B08A3E" stroke-width="1.8"/>
+      <path d="M60 66v17" stroke="#2B2119" stroke-width="4"/>
+      <path d="M60 78l12-6 2 12" stroke="#2B2119" stroke-width="4"/>
+      <path d="M58 82c-6 1-9 6-9 13h16c0-7-3-12-7-13z" fill="#EFE3C8" stroke="#2B2119" stroke-width="2.2"/>
+      <path d="M50 90l-10 11M66 90l8 11" stroke="#2B2119" stroke-width="3"/>
+      <circle cx="60" cy="108" r="7" fill="#F7F0DE" stroke="#2B2119" stroke-width="2.2"/>
+      <circle cx="60" cy="108" r="13.5" stroke="#B08A3E" stroke-width="1.4" stroke-dasharray="2 4"/>
+      <path d="M28 130h64" stroke="#2B2119" stroke-width="1.4"/>
+    </g>
+  </symbol>
+
+  <!-- XIII 죽음 -->
+  <symbol id="arc-13" viewBox="0 0 120 140">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 124V64h20v60" fill="#EFE3C8" stroke="#2B2119" stroke-width="2.2"/>
+      <path d="M14 64v-9h5v6h4v-6h5v6h4v-6h6v9" fill="none" stroke="#2B2119" stroke-width="2"/>
+      <path d="M86 124V64h20v60" fill="#EFE3C8" stroke="#2B2119" stroke-width="2.2"/>
+      <path d="M86 64v-9h5v6h4v-6h5v6h4v-6h6v9" fill="none" stroke="#2B2119" stroke-width="2"/>
+      <path d="M21 80h6v10h-6zM93 80h6v10h-6z" fill="#2B2119" opacity=".65"/>
+      <path d="M44 124a16 16 0 0 1 32 0z" fill="#EFD49A" stroke="#B08A3E" stroke-width="2.2"/>
+      <g stroke="#B08A3E" stroke-width="1.5">
+        <path d="M60 100v-8M44 106l-5-5M76 106l5-5M35 115h-6M85 115h6"/>
+      </g>
+      <path d="M52 130c8-2 16-2 24 0" stroke="#B08A3E" stroke-width="1.2"/>
+      <path d="M28 132v-7" stroke="#4A6350" stroke-width="1.6"/>
+      <path d="M28 125c-3-3-6-1-6 2s4 4 6 2c2 2 6 1 6-2s-3-5-6-2" fill="#F7F0DE" stroke="#4A6350" stroke-width="1.1"/>
+    </g>
+  </symbol>
+
+  <!-- XIV 절제 -->
+  <symbol id="arc-14" viewBox="0 0 120 140">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="60" cy="48" r="8" fill="#F7F0DE" stroke="#2B2119" stroke-width="2.2"/>
+      <path d="M50 58h20l12 62H38z" fill="#EFE3C8" stroke="#2B2119" stroke-width="2.2"/>
+      <path d="M48 76h24" stroke="#B08A3E" stroke-width="1.2"/>
+      <path d="M50 58c-15-13-31-11-40 1 14 8 28 6 40-1M70 58c15-13 31-11 40 1-14 8-28 6-40-1" fill="#EFD49A" stroke="#B08A3E" stroke-width="1.6"/>
+      <path d="M46 64l-8 10" stroke="#2B2119" stroke-width="2.4"/>
+      <path d="M67 62l5 28" stroke="#2B2119" stroke-width="2.4"/>
+      <path d="M31 60h13v4a6.5 6.5 0 0 1-13 0z" fill="#EFD49A" stroke="#2B2119" stroke-width="1.7"/>
+      <path d="M37.5 70v4M33.5 74h8" stroke="#B08A3E" stroke-width="1.4"/>
+      <path d="M43 62c9 6 12 14 14 22" stroke="#B08A3E" stroke-width="2.2"/>
+      <path d="M64 92h13v4a6.5 6.5 0 0 1-13 0z" fill="#EFD49A" stroke="#2B2119" stroke-width="1.7"/>
+      <path d="M70.5 102v4M66.5 106h8" stroke="#B08A3E" stroke-width="1.4"/>
+      <path d="M34 128c7-3 14-3 21 0M62 128c7-3 14-3 21 0" stroke="#B08A3E" stroke-width="1.3"/>
+    </g>
+  </symbol>
+
+  <!-- XV 악마 -->
+  <symbol id="arc-15" viewBox="0 0 120 140">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M60 42c11 13 15 22 2 33-13-11-9-20-2-33z" fill="#C98B3E" stroke="#7B3630" stroke-width="1.6"/>
+      <path d="M60 54c4 5 5 11 1 15-6-5-4-10-1-15z" fill="#F7F0DE" stroke="none"/>
+      <path d="M54 78h12v44H54z" fill="#EFE3C8" stroke="#2B2119" stroke-width="2.2"/>
+      <path d="M54 90h12M54 106h12" stroke="#B08A3E" stroke-width="1.5"/>
+      <g fill="none" stroke="#2B2119" stroke-width="2.6">
+        <ellipse cx="34" cy="88" rx="7" ry="10" transform="rotate(-24 34 88)"/>
+        <ellipse cx="24" cy="101" rx="7" ry="10" transform="rotate(-40 24 101)"/>
+        <ellipse cx="18" cy="115" rx="7" ry="10" transform="rotate(-54 18 115)"/>
+        <ellipse cx="86" cy="88" rx="7" ry="10" transform="rotate(24 86 88)"/>
+        <ellipse cx="96" cy="101" rx="7" ry="10" transform="rotate(40 96 101)"/>
+        <path d="M100 119a9 11 0 1 1-13-8"/>
+      </g>
+      <path d="M40 78h14M66 78h12" stroke="#8E7A5A" stroke-width="1.3"/>
+    </g>
+  </symbol>
+
+  <!-- XVI 탑 -->
+  <symbol id="arc-16" viewBox="0 0 120 140">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M44 122V50h32v72" fill="#EFE3C8" stroke="#2B2119" stroke-width="2.4"/>
+      <path d="M40 50V38h5v6h6v-6h5v6h5v-6h6v6h5v-6h5v12" fill="#EFE3C8" stroke="#2B2119" stroke-width="2.2"/>
+      <path d="M52 30l8-9 8 9-8 5z" fill="#B08A3E" stroke="#B08A3E" stroke-width="1"/>
+      <path d="M57 68h6v13h-6z" fill="#2B2119" opacity=".8"/>
+      <path d="M14 12l25 17-9 4 19 13" fill="none" stroke="#B08A3E" stroke-width="2.8"/>
+      <path d="M7 22c-5-4-5-11 0-15M20 7c2-6 9-8 14-5" fill="none" stroke="#8E7A5A" stroke-width="1.5"/>
+      <path d="M26 122l9-8 7 8 8-6 8 6 7-5 8 5 6-4" fill="none" stroke="#2B2119" stroke-width="2"/>
+      <path d="M34 130l7-6 7 6 7-5 8 5 6-4 6 4" fill="none" stroke="#2B2119" stroke-width="1.4"/>
+      <path d="M60 122v7" stroke="#8E7A5A" stroke-width="1.2"/>
+    </g>
+  </symbol>
+
+  <!-- XVII 별 -->
+  <symbol id="arc-17" viewBox="0 0 120 140">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M60 16l5 16 16 5-16 5-5 16-5-16-16-5 16-5z" fill="#EFD49A" stroke="#B08A3E" stroke-width="2.2"/>
+      <path d="M60 6v6M60 62v-6M30 37h-6M96 37h6M39 16l-4-4M81 16l4-4M39 58l-4 4M81 58l4 4" stroke="#B08A3E" stroke-width="1.3"/>
+      <g fill="#B08A3E" stroke="none">
+        <circle cx="26" cy="64" r="2.2"/><circle cx="94" cy="62" r="2.2"/><circle cx="36" cy="76" r="1.6"/>
+        <circle cx="86" cy="78" r="1.6"/><circle cx="22" cy="48" r="1.4"/><circle cx="98" cy="46" r="1.4"/><circle cx="60" cy="70" r="1.4"/>
+      </g>
+      <path d="M30 84c0-6 11-6 11 0l-2 9h-7z" fill="#EFE3C8" stroke="#2B2119" stroke-width="1.8"/>
+      <path d="M36 93c-5 8-6 14-3 20" stroke="#B08A3E" stroke-width="2"/>
+      <path d="M81 96c0-6 11-6 11 0l-2 9h-7z" fill="#EFE3C8" stroke="#2B2119" stroke-width="1.8" transform="rotate(18 86 100)"/>
+      <path d="M80 106c3 5 4 10 3 15" stroke="#B08A3E" stroke-width="2"/>
+      <ellipse cx="70" cy="126" rx="26" ry="6" fill="#DCE8DE" stroke="#4A6350" stroke-width="1.6"/>
+      <path d="M56 126c9-2 18-2 27 0" stroke="#4A6350" stroke-width="1.1"/>
+      <path d="M14 130h26" stroke="#4A6350" stroke-width="1.4"/>
+    </g>
+  </symbol>
+
+  <!-- XVIII 달 -->
+  <symbol id="arc-18" viewBox="0 0 120 140">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M76 16a17 17 0 1 0 0 34" stroke="#D9B463" stroke-width="8"/>
+      <path d="M96 22l6-4M97 33h7M96 44l6 4M76 8v-5M60 14l-4-4" stroke="#B08A3E" stroke-width="1.3"/>
+      <path d="M16 124V70h18v54M86 124V70h18v54" fill="#EFE3C8" stroke="#2B2119" stroke-width="2.2"/>
+      <path d="M16 70v-8h5v6h4v-6h5v6h4v-6h5v8M86 70v-8h5v6h4v-6h5v6h4v-6h5v8" fill="none" stroke="#2B2119" stroke-width="1.9"/>
+      <path d="M22 84h6v9h-6zM92 84h6v9h-6z" fill="#2B2119" opacity=".6"/>
+      <path d="M60 124c-9-10 5-16 1-26 3-5 8-5 12 0" stroke="#B08A3E" stroke-width="1.8"/>
+      <path d="M14 130h30M76 130h30" stroke="#B08A3E" stroke-width="1.2"/>
+    </g>
+  </symbol>
+
+  <!-- XIX 태양 -->
+  <symbol id="arc-19" viewBox="0 0 120 140">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="60" cy="50" r="21" fill="#EFD49A" stroke="#B08A3E" stroke-width="2.4"/>
+      <g stroke="#B08A3E" stroke-width="2">
+        <path d="M60 21v-9M60 79v9M31 50h-9M89 50h9M40 30l-6-6M80 30l6-6M40 70l-6 6M80 70l6 6"/>
+      </g>
+      <g stroke="#B08A3E" stroke-width="1.4" fill="none">
+        <path d="M76 16c4-4 9-3 11 1-4 2-8 2-11-1M101 38c5 0 8 3 8 7-4 0-7-2-8-7M19 38c-5 0-8 3-8 7 4 0 7-2 8-7"/>
+      </g>
+      <path d="M30 128c2-14 2-20 1-26M90 128c-2-14-2-20-1-26" stroke="#4A6350" stroke-width="2"/>
+      <path d="M31 118c-6-2-8-7-7-10 5 0 8 4 7 10zM89 118c6-2 8-7 7-10-5 0-8 4-7 10z" fill="#DCE3CB" stroke="#4A6350" stroke-width="1.2"/>
+      <g fill="#EFD49A" stroke="#B08A3E" stroke-width="1.2">
+        <ellipse cx="31" cy="94" rx="3.4" ry="5.4"/><ellipse cx="31" cy="94" rx="3.4" ry="5.4" transform="rotate(45 31 94)"/>
+        <ellipse cx="31" cy="94" rx="3.4" ry="5.4" transform="rotate(90 31 94)"/><ellipse cx="31" cy="94" rx="3.4" ry="5.4" transform="rotate(135 31 94)"/>
+        <ellipse cx="89" cy="94" rx="3.4" ry="5.4"/><ellipse cx="89" cy="94" rx="3.4" ry="5.4" transform="rotate(45 89 94)"/>
+        <ellipse cx="89" cy="94" rx="3.4" ry="5.4" transform="rotate(90 89 94)"/><ellipse cx="89" cy="94" rx="3.4" ry="5.4" transform="rotate(135 89 94)"/>
+      </g>
+      <circle cx="31" cy="94" r="4.4" fill="#7B3630"/><circle cx="89" cy="94" r="4.4" fill="#7B3630"/>
+      <path d="M12 132h96" stroke="#B08A3E" stroke-width="1.2"/>
+    </g>
+  </symbol>
+
+  <!-- XX 심판 -->
+  <symbol id="arc-20" viewBox="0 0 120 140">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="46" cy="28" r="7" fill="#F7F0DE" stroke="#2B2119" stroke-width="2.2"/>
+      <path d="M40 35c-10-9-22-9-30-1 10 7 22 6 30 1M52 35c10-9 22-9 30-1-10 7-22 6-30 1" fill="#EFD49A" stroke="#B08A3E" stroke-width="1.5"/>
+      <path d="M54 39l38 10-3 13-38-11z" fill="#EFE3C8" stroke="#2B2119" stroke-width="2"/>
+      <path d="M94 50c7 1 12 4 14 9M93 58c7 1 11 4 13 9M91 66c6 1 10 4 12 8" stroke="#B08A3E" stroke-width="1.5"/>
+      <g stroke="#2B2119" stroke-width="1.8">
+        <rect x="18" y="116" width="18" height="12" fill="#EFE3C8"/>
+        <circle cx="27" cy="104" r="5" fill="#F7F0DE"/><path d="M22 110h10l3 6H19z" fill="#EFE3C8"/>
+        <rect x="51" y="112" width="18" height="12" fill="#EFE3C8"/>
+        <circle cx="60" cy="100" r="5" fill="#F7F0DE"/><path d="M55 106h10l3 6H52z" fill="#EFE3C8"/>
+        <rect x="84" y="116" width="18" height="12" fill="#EFE3C8"/>
+        <circle cx="93" cy="104" r="5" fill="#F7F0DE"/><path d="M88 110h10l3 6H85z" fill="#EFE3C8"/>
+      </g>
+    </g>
+  </symbol>
+
+  <!-- XXI 세계 -->
+  <symbol id="arc-21" viewBox="0 0 120 140">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="60" cy="72" rx="30" ry="44" fill="none" stroke="#4A6350" stroke-width="3"/>
+      <ellipse cx="60" cy="72" rx="23" ry="37" fill="none" stroke="#4A6350" stroke-width="1.2"/>
+      <g fill="#4A6350" stroke="none">
+        <ellipse cx="32" cy="48" rx="4" ry="2" transform="rotate(-34 32 48)"/><ellipse cx="28" cy="60" rx="4" ry="2" transform="rotate(-18 28 60)"/>
+        <ellipse cx="27" cy="74" rx="4" ry="2" transform="rotate(0 27 74)"/><ellipse cx="29" cy="88" rx="4" ry="2" transform="rotate(20 29 88)"/>
+        <ellipse cx="35" cy="101" rx="4" ry="2" transform="rotate(40 35 101)"/>
+        <ellipse cx="88" cy="48" rx="4" ry="2" transform="rotate(34 88 48)"/><ellipse cx="92" cy="60" rx="4" ry="2" transform="rotate(18 92 60)"/>
+        <ellipse cx="93" cy="74" rx="4" ry="2" transform="rotate(0 93 74)"/><ellipse cx="91" cy="88" rx="4" ry="2" transform="rotate(-20 91 88)"/>
+        <ellipse cx="85" cy="101" rx="4" ry="2" transform="rotate(-40 85 101)"/>
+      </g>
+      <circle cx="60" cy="52" r="6.5" fill="#F7F0DE" stroke="#2B2119" stroke-width="2"/>
+      <path d="M54 60h12l6 28H48z" fill="#EFE3C8" stroke="#2B2119" stroke-width="2"/>
+      <path d="M54 64l-13-7M66 64l13-7" stroke="#2B2119" stroke-width="3.6"/>
+      <path d="M56 88l14 15M64 88l-14 15" stroke="#2B2119" stroke-width="3.6"/>
+      <path d="M46 56c-9 2-11 9-6 13M74 56c9 2 11 9 6 13" stroke="#B08A3E" stroke-width="1.6" fill="none"/>
+      <g stroke="#B08A3E" stroke-width="1.4" fill="none">
+        <path d="M17 15l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+        <path d="M103 15l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+        <path d="M17 111l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+        <path d="M103 111l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+      </g>
+    </g>
+  </symbol>
+</svg>
+
+<div class="app">
+  <header class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M27 6a14 14 0 1 0 0 28 15.5 15.5 0 1 1 0-28z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M28 12l1.6 4.4L34 18l-4.4 1.6L28 24l-1.6-4.4L22 18l4.4-1.6z" fill="currentColor"/>
+      </svg>
+      <h1>타로 카드 보드</h1>
+    </div>
+    <div class="acts">
+      <button class="btn primary" data-act="shuffle" type="button">셔플</button>
+      <button class="btn" data-act="reveal" type="button">전체 공개</button>
+      <button class="btn" data-act="reset" type="button">다시 덮기</button>
+      <button class="btn" data-act="log" type="button">기록</button>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="뽑기 방식">
+      <button type="button" data-mode="one">1장 뽑기</button>
+      <button type="button" data-mode="three">3장 뽑기</button>
+    </div>
+    <div class="seg" role="group" aria-label="덱 구성">
+      <button type="button" data-deck="22">22장</button>
+      <button type="button" data-deck="12">12장</button>
+    </div>
+    <div class="seg" role="group" aria-label="카드 방향">
+      <button type="button" data-rev="false">정방향만</button>
+      <button type="button" data-rev="true">정·역방향</button>
+    </div>
+    <div class="seg themes" role="group" aria-label="해석 테마">
+      <button type="button" data-theme="general">종합</button>
+      <button type="button" data-theme="work">일·커리어</button>
+      <button type="button" data-theme="relation">관계·소통</button>
+      <button type="button" data-theme="mind">마음</button>
+      <button type="button" data-theme="newyear">2027 새해</button>
+    </div>
+    <span class="hint"><b>S</b> 셔플 · <b>R</b> 다시 덮기 · 번호 입력</span>
+  </div>
+
+  <main class="board-wrap" id="boardWrap">
+    <div class="board" id="board" role="group" aria-label="카드 보드"></div>
+    <div class="spread-cta" id="spreadCta" hidden>
+      <button class="btn primary" data-act="spread" type="button">3장 해석 보기</button>
+    </div>
+  </main>
+
+  <footer class="foot">러너웨이에듀</footer>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-scrim" data-close></div>
+  <section class="panel" id="panel" role="dialog" aria-modal="true" aria-label="타로 해석">
+    <button class="panel-x" type="button" data-close aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div id="panelBody"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── 카드 22장 (0 ~ XXI) ─────────────────────────────────────────────── */
+  var TAROT = [
+    {
+      n: 0, roman: '0', ko: '바보', en: 'THE FOOL',
+      ku: ['새로움', '가벼움', '첫걸음'], kr: ['경솔', '준비 부족', '망설임'],
+      q: '지금 “준비가 되면” 하려는 일에서, 준비 없이도 할 수 있는 첫 조각은 뭔가요?',
+      t: {
+        general: { u: '잘 짜인 계획보다 첫걸음이 먼저예요. 지금은 재지 말고 가볍게 시작해 보세요.', r: '들뜬 마음이 앞서면 발밑을 놓쳐요. 한 번만 더 확인하고 움직여도 늦지 않아요.' },
+        work: { u: '완벽한 기획서보다 빠른 초안이 값을 해요. 작게 시작해서 반응부터 확인해요.', r: '준비가 덜 된 채 벌이면 수습이 더 커져요. 범위를 좁혀 한 가지만 먼저 끝내요.' },
+        relation: { u: '계산 없이 건네는 말이 관계를 열어요. 먼저 인사하고 먼저 물어봐요.', r: '가벼운 말이 오래 남을 수 있어요. 농담 전에 상대의 자리를 한 번만 헤아려요.' },
+        mind: { u: '마음이 어디로 갈지 모를 때가 가장 자유로울 때예요. 답을 미뤄두고 걸어봐요.', r: '아무 데나 갈 수 있다는 말이 사실은 도망일 수 있어요. 지금 피하고 있는 한 가지를 적어봐요.' },
+        newyear: { u: '2027년은 계획표보다 발걸음으로 시작해요. 1월에 할 작은 한 가지를 오늘 정해요.', r: '새해 의욕이 앞서면 다섯 가지를 동시에 벌여요. 하나만 남기고 나머지는 적어만 둬요.' }
+      }
+    },
+    {
+      n: 1, roman: 'I', ko: '마법사', en: 'THE MAGICIAN',
+      ku: ['실행', '재능', '집중'], kr: ['산만', '과장', '미완'],
+      q: '지금 “더 필요하다”고 느끼는 것 중, 이미 가진 것으로 대신할 수 있는 건 뭔가요?',
+      t: {
+        general: { u: '이미 가진 도구가 답이에요. 더 배우기보다 지금 있는 것으로 하나를 완성해요.', r: '말이 앞서면 손이 게을러져요. 보여줄 결과 하나로 말을 줄여요.' },
+        work: { u: '가진 사람·자료·시간을 다시 세어 보세요. 새로 사지 않아도 되는 게 대개 있어요.', r: '여러 일에 손을 대면 어느 것도 끝나지 않아요. 오늘 하나만 마무리해요.' },
+        relation: { u: '원하는 것을 분명히 말할수록 관계가 편해져요. 돌려 말하지 않아요.', r: '설득하려는 말이 계산처럼 들릴 수 있어요. 요청과 부탁을 나눠서 말해요.' },
+        mind: { u: '집중은 의지가 아니라 환경이에요. 방해되는 것 하나를 지금 치워요.', r: '잘하고 싶은 마음이 커지면 시작을 못 해요. 초안은 못생겨도 괜찮아요.' },
+        newyear: { u: '2027년에 쓸 힘은 이미 손안에 있어요. 새 기술보다 익숙한 강점을 크게 써요.', r: '올해 목표가 많다면 그건 목표가 아니라 소원 목록이에요. 셋으로 줄여요.' }
+      }
+    },
+    {
+      n: 2, roman: 'II', ko: '여사제', en: 'THE HIGH PRIESTESS',
+      ku: ['직관', '관찰', '침묵'], kr: ['회피', '의심', '단절'],
+      q: '요즘 결론을 미루면서 마음속으로 이미 알고 있는 것은 뭔가요?',
+      t: {
+        general: { u: '말보다 관찰이 먼저예요. 아직 결론 내리지 말고 한 번 더 봐요.', r: '모른 척하는 사이에 기회가 지나가요. 조용히 넘긴 것을 한 번 꺼내 놓아요.' },
+        work: { u: '자료가 말해주는 것을 믿으세요. 회의에서 나온 침묵이 신호일 수 있어요.', r: '확인하지 않은 채 짐작으로 판단하고 있어요. 물어볼 수 있는 사람에게 물어요.' },
+        relation: { u: '상대가 말하지 않은 것을 먼저 느껴보세요. 다만 느낌과 사실은 구분해요.', r: '혼자 상상하며 상처받는 일이 많아요. 추측을 질문으로 바꿔요.' },
+        mind: { u: '머리가 시끄러울수록 답은 조용한 쪽에 있어요. 오늘 10분만 아무것도 하지 않아요.', r: '감정을 덮어두면 나중에 더 크게 돌아와요. 이름을 붙여보는 것만으로 충분해요.' },
+        newyear: { u: '2027년의 방향은 소리보다 감각으로 먼저 와요. 마음이 오래 머무는 주제를 적어봐요.', r: '결정을 미루는 사이 선택지가 줄어요. 지금 정할 수 있는 것부터 정해요.' }
+      }
+    },
+    {
+      n: 3, roman: 'III', ko: '여황제', en: 'THE EMPRESS',
+      ku: ['풍요', '돌봄', '결실'], kr: ['과잉', '소진', '지연'],
+      q: '지금 돌보고 있는 것 중, 돌봄을 멈춰도 되는 것은 무엇인가요?',
+      t: {
+        general: { u: '돌본 만큼 자라요. 사람과 일에 물을 주는 시기예요.', r: '너무 많이 돌보느라 정작 나를 비워두고 있어요. 오늘은 나부터 챙겨요.' },
+        work: { u: '키워 온 것을 수확할 때예요. 새로 심기보다 거둬서 나눠요.', r: '혼자 다 감당하면 오래 못 가요. 일을 나눠 맡기는 연습을 해요.' },
+        relation: { u: '표현을 아끼지 마세요. 좋다는 말은 해도 남지 않고, 안 하면 남아요.', r: '상대를 위해 참는 것이 상대를 불편하게 할 수 있어요. 원하는 걸 말해요.' },
+        mind: { u: '몸을 편하게 하는 게 마음보다 먼저예요. 잘 먹고 잘 자는 게 이번 주 과제예요.', r: '채워도 채워지지 않는 느낌은 부족이 아니라 피로 때문일 수 있어요. 먼저 쉬어요.' },
+        newyear: { u: '2027년은 심은 것을 거두는 해가 될 수 있어요. 지난 3년의 자산을 세어봐요.', r: '해마다 새로 심기만 하면 밭이 황폐해져요. 올해는 하나를 접고 하나를 키워요.' }
+      }
+    },
+    {
+      n: 4, roman: 'IV', ko: '황제', en: 'THE EMPEROR',
+      ku: ['구조', '책임', '안정'], kr: ['완고', '통제', '경직'],
+      q: '지금 지키고 있는 규칙 중, 나를 지켜주는 것과 나를 가두는 것은 각각 무엇인가요?',
+      t: {
+        general: { u: '기준을 세우면 흔들리지 않아요. 규칙 하나를 정해 스스로를 지켜요.', r: '내 방식만 옳다고 밀면 사람이 떠나요. 다른 방법도 들어봐요.' },
+        work: { u: '역할과 일정을 문서로 남기세요. 말로만 정한 것은 지켜지지 않아요.', r: '통제를 늘릴수록 실수가 숨겨져요. 보고 체계를 단순하게 만들어요.' },
+        relation: { u: '관계에도 약속이 필요해요. 서로 지킬 수 있는 선을 정해요.', r: '상대를 바꾸려는 마음이 커졌어요. 바꿀 수 있는 건 내 반응뿐이에요.' },
+        mind: { u: '생활의 뼈대를 다시 세우면 마음이 따라와요. 잠자는 시간부터 고정해요.', r: '계획이 틀어졌다고 하루를 버리지 마세요. 다음 한 시간만 다시 잡아요.' },
+        newyear: { u: '2027년은 시스템을 만드는 해예요. 목표보다 반복 가능한 루틴을 정해요.', r: '지난 계획이 안 지켜진 이유를 먼저 봐요. 의지가 아니라 구조를 고쳐요.' }
+      }
+    },
+    {
+      n: 5, roman: 'V', ko: '교황', en: 'THE HIEROPHANT',
+      ku: ['배움', '조언', '소속'], kr: ['형식', '고집', '답습'],
+      q: '지금 관성적으로 따르고 있는 규칙 중, 왜 따르는지 설명할 수 없는 것은 무엇인가요?',
+      t: {
+        general: { u: '혼자 풀지 말고 배운 사람의 말을 들어보세요. 지름길은 대개 검증된 길이에요.', r: '전례가 정답은 아니에요. 왜 그렇게 하는지 한 번 물어보세요.' },
+        work: { u: '멘토나 선배의 경로를 참고하면 시행착오를 줄여요. 묻는 것이 빠릅니다.', r: '형식만 남은 회의와 보고가 시간을 잡아먹어요. 하나를 없애봐요.' },
+        relation: { u: '소개와 연결이 도움이 돼요. 아는 사람을 한 번 불러 모아봐요.', r: '체면 때문에 유지하는 관계가 있나요? 지킬 것과 놓을 것을 나눠요.' },
+        mind: { u: '배움에는 순서가 있어요. 기초를 건너뛰지 않아요.', r: '“원래 그런 거야”로 넘긴 생각을 한 번 의심해봐요.' },
+        newyear: { u: '2027년에는 자격이나 과정 하나를 정해 끝까지 가요. 시작이 반이 아니라 끝이 반이에요.', r: '남들이 가는 길을 따라가느라 내 길을 못 봤어요. 내 조건에서 다시 골라요.' }
+      }
+    },
+    {
+      n: 6, roman: 'VI', ko: '연인', en: 'THE LOVERS',
+      ku: ['선택', '진심', '화합'], kr: ['우유부단', '불균형', '회피'],
+      q: '지금 미루고 있는 선택에서, 정말 두려운 것은 잘못 고르는 일인가요, 하나를 잃는 일인가요?',
+      t: {
+        general: { u: '둘 중 하나를 고르는 일이 아니라, 어떤 사람이 되고 싶은지를 고르는 일이에요.', r: '좋은 쪽만 남기려다 결정을 못 하고 있어요. 하나를 고르면 하나는 놓는 게 당연해요.' },
+        work: { u: '협업의 핵심은 역할이에요. 누가 무엇을 결정하는지 정해요.', r: '둘 다 만족시키려다 일정이 밀렸어요. 우선순위를 하나로 말해요.' },
+        relation: { u: '끌림은 분명하지만 오래 가려면 대화가 필요해요. 좋아하는 이유를 말로 해봐요.', r: '한쪽만 맞추는 관계는 오래 못 가요. 원하는 것과 감당할 것을 나눠 말해요.' },
+        mind: { u: '마음이 두 갈래면 둘 다 적어보세요. 적으면 하나는 생각보다 작아요.', r: '선택을 미루는 동안에도 시간은 지나가요. 오늘 다 정하지 않아도 기준은 정해요.' },
+        newyear: { u: '2027년에는 함께할 사람을 고르는 결정이 와요. 사람이 속도를 바꿔요.', r: '이 사람과 이 일을 계속할지 미루고 있어요. 미루는 것도 비용이에요.' }
+      }
+    },
+    {
+      n: 7, roman: 'VII', ko: '전차', en: 'THE CHARIOT',
+      ku: ['추진', '승부', '방향'], kr: ['조급', '분산', '통제욕'],
+      q: '지금 밀고 나가는 일에서, 정말 원하는 결승선은 어디인가요?',
+      t: {
+        general: { u: '방향을 정했으면 속도를 내세요. 멈추면 오히려 흔들려요.', r: '빨리 가려다 서로 다른 곳을 보고 있어요. 두 마리 말을 같은 방향으로 맞춰요.' },
+        work: { u: '지금은 밀어붙일 때예요. 결정을 미루면 팀 전체가 멈춰요.', r: '성과를 조급하게 내려다 기반이 흔들려요. 이번 주는 정비에 써요.' },
+        relation: { u: '먼저 다가가는 쪽이 흐름을 잡아요. 다만 상대의 속도를 재요.', r: '이기고 싶은 마음이 대화를 막고 있어요. 맞히는 것보다 이해가 먼저예요.' },
+        mind: { u: '몸을 움직이면 마음이 정리돼요. 걷기나 운동으로 에너지를 써요.', r: '쉬지 않고 달리면 감정이 뒤로 쌓여요. 멈춰서 한 번 돌아봐요.' },
+        newyear: { u: '2027년은 밀고 나가는 해로 쓸 수 있어요. 다만 목표는 하나로 좁혀요.', r: '올해 계획이 너무 많아 아무것도 못 하고 있어요. 3개월 단위로 쪼개요.' }
+      }
+    },
+    {
+      n: 8, roman: 'VIII', ko: '힘', en: 'STRENGTH',
+      ku: ['용기', '인내', '자기조절'], kr: ['자기 의심', '폭발', '소모'],
+      q: '지금 참고 있는 것 중, 참는 대신 말해야 할 것은 무엇인가요?',
+      t: {
+        general: { u: '힘은 소리 지르는 게 아니라 계속하는 거예요. 부드럽게 오래 가요.', r: '참는 것과 버티는 것이 다르다는 걸 알고 있어요. 한 번은 화를 내도 괜찮아요.' },
+        work: { u: '어려운 사람을 설득하는 건 논리가 아니라 태도예요. 차분함이 이겨요.', r: '혼자 버티다 지쳐서 결정이 흐려졌어요. 도움을 요청해요.' },
+        relation: { u: '상대의 날카로운 부분도 감당할 수 있어요. 다만 무한정은 아니에요.', r: '참아온 것이 쌓여 한 번에 터질 것 같아요. 터지기 전에 말해요.' },
+        mind: { u: '불편한 감정을 밀어내지 말고 옆에 두세요. 지나가게 하는 게 힘이에요.', r: '자신을 너무 몰아붙이고 있어요. 오늘 한 가지는 그냥 넘겨요.' },
+        newyear: { u: '2027년에는 오래 가는 힘이 필요해요. 속도보다 지속 가능성을 기준으로 골라요.', r: '작심삼일이 반복된다면 의지가 아니라 난이도 문제예요. 기준을 낮춰요.' }
+      }
+    },
+    {
+      n: 9, roman: 'IX', ko: '은둔자', en: 'THE HERMIT',
+      ku: ['성찰', '거리두기', '지혜'], kr: ['고립', '회피', '정체'],
+      q: '혼자만의 시간에서 정말 얻고 있는 것은 쉼인가요, 회피인가요?',
+      t: {
+        general: { u: '잠시 물러나 정리하는 시간이 필요해요. 혼자 있는 시간이 게으름은 아니에요.', r: '혼자 있는 게 편해져서 사람을 피하고 있어요. 한 사람에게는 연락해요.' },
+        work: { u: '회의를 줄이고 혼자 집중하는 시간을 확보하세요. 그 시간에 답이 나와요.', r: '혼자 다 하려는 습관이 병목을 만들어요. 위임할 것을 찾아요.' },
+        relation: { u: '거리를 두면 보이는 게 있어요. 다만 이유를 말하지 않고 사라지진 마요.', r: '연락을 미루는 사이 관계가 식어요. 짧게라도 먼저 보내요.' },
+        mind: { u: '기록이 성찰을 만듭니다. 오늘 하루 세 줄만 적어보세요.', r: '생각이 많아 몸이 멈춰 있어요. 생각을 줄이고 몸을 움직여요.' },
+        newyear: { u: '2027년을 시작하기 전에 지난해를 정리해요. 못 한 일보다 배운 일을 적어요.', r: '준비만 하다 한 해가 가요. 준비를 끝내는 날짜를 정해요.' }
+      }
+    },
+    {
+      n: 10, roman: 'X', ko: '운명의 수레바퀴', en: 'WHEEL OF FORTUNE',
+      ku: ['전환', '기회', '순환'], kr: ['정체', '반복', '저항'],
+      q: '지금 반복되고 있는 일에서, 내가 바꿀 수 있는 단 한 가지는 무엇인가요?',
+      t: {
+        general: { u: '흐름이 바뀌고 있어요. 지금 잡을 수 있는 것을 잡아요.', r: '같은 자리에서 도는 느낌은 변화를 미루고 있어서예요. 한 가지를 바꿔요.' },
+        work: { u: '타이밍이 좋아요. 기회는 준비된 사람에게만 오는 게 아니라 움직이는 사람에게 와요.', r: '작년과 같은 방식으로 하고 있어요. 프로세스 하나만 바꿔봐요.' },
+        relation: { u: '관계의 국면이 바뀌어요. 이전의 실수를 지금의 기준으로 재지 마세요.', r: '같은 갈등이 반복된다면 상대가 아니라 구조를 바꿔야 해요.' },
+        mind: { u: '기분이 오르내리는 건 자연스러워요. 좋은 날에 너무 기대지 않아요.', r: '운이 없다고 느낄 때일수록 생활을 정돈해요. 작은 성공이 흐름을 바꿔요.' },
+        newyear: { u: '2027년은 국면이 바뀌는 해예요. 기회가 오면 바로 잡을 수 있게 준비해요.', r: '지난해와 같은 계획을 세우고 있지 않나요? 숫자를 하나 바꿔보세요.' }
+      }
+    },
+    {
+      n: 11, roman: 'XI', ko: '정의', en: 'JUSTICE',
+      ku: ['공정', '균형', '결정'], kr: ['편향', '회피', '불균형'],
+      q: '지금 공정하다고 생각하는 일에서, 내게 유리한 쪽으로 기울고 있는 부분은 없나요?',
+      t: {
+        general: { u: '감정과 사실을 나눠서 보세요. 양쪽을 다 적으면 답이 보여요.', r: '한쪽 이야기만 듣고 판단했어요. 반대편을 한 번 들어봐요.' },
+        work: { u: '기준을 문서로 정하면 갈등이 줄어요. 평가 기준을 먼저 합의해요.', r: '성과가 아니라 관계로 판단하고 있어요. 같은 잣대를 적용해요.' },
+        relation: { u: '주고받는 균형을 점검하세요. 늘 한쪽이 맞추고 있진 않나요?', r: '참는 것이 공정은 아니에요. 불편하더라도 말해야 균형이 잡혀요.' },
+        mind: { u: '자신에게 너무 엄격하지 마세요. 남에게 허용하는 만큼 허용해요.', r: '해야 할 일과 하고 싶은 일의 균형이 무너졌어요. 하나를 줄여요.' },
+        newyear: { u: '2027년에는 조건을 분명히 하는 해로 삼아요. 계약과 약속을 글로 남겨요.', r: '미뤄둔 결정이 쌓였어요. 이번 주에 하나만 결론 내요.' }
+      }
+    },
+    {
+      n: 12, roman: 'XII', ko: '매달린 사람', en: 'THE HANGED MAN',
+      ku: ['관점', '내려놓기', '기다림'], kr: ['무의미한 희생', '미룸', '집착'],
+      q: '지금 붙잡고 있는 것 중, 놓으면 오히려 가벼워질 것은 무엇인가요?',
+      t: {
+        general: { u: '지금은 밀어붙일 때가 아니라, 걸려 있는 것을 내려놓을 때예요.', r: '의미 없는 참음을 계속하고 있어요. 이걸 왜 참고 있는지 물어봐요.' },
+        work: { u: '방향이 안 풀린다면 관점을 바꿔보세요. 위에서 보면 길이 보여요.', r: '매달린 일을 붙잡고 있다고 시간이 해결해주지 않아요. 회수할 시점을 정해요.' },
+        relation: { u: '상대가 바뀌길 기다리는 대신, 내가 서 있는 자리를 봐요.', r: '기다림이 습관이 되면 관계가 아니라 인내 시험이 돼요. 기한을 정해요.' },
+        mind: { u: '생각을 멈추려 하지 말고 다른 각도에서 봐요. 질문을 바꾸면 답이 바뀌어요.', r: '포기와 내려놓기는 달라요. 아까워서 붙잡고 있는 건지 확인해요.' },
+        newyear: { u: '2027년을 위한 결정을 지금 서두르지 않아도 돼요. 다만 조건은 정해둬요.', r: '올해도 미루면 작년과 같아져요. 미뤄둔 일의 마감을 이번 달로 당겨요.' }
+      }
+    },
+    {
+      n: 13, roman: 'XIII', ko: '죽음', en: 'DEATH',
+      ku: ['정리', '전환', '새 출발'], kr: ['미련', '지연', '변화 거부'],
+      q: '지금 정리해야 할 것 한 가지를 꼽는다면, 무엇을 내려놓게 되나요?',
+      t: {
+        general: { u: '끝내는 것이 곧 시작이에요. 정리 한 칸이 새 일을 위한 자리예요.', r: '끝난 것을 끝났다고 말하지 못해 시간이 멈춰 있어요. 장례를 치르듯 정리해요.' },
+        work: { u: '그만둘 일을 정하는 게 이번 달의 가장 생산적인 결정이에요.', r: '성과가 안 나는 일을 계속 붙잡고 있어요. 손익을 숫자로 봐요.' },
+        relation: { u: '관계의 단계가 바뀌어요. 예전 방식으로 돌아가려 하지 마세요.', r: '이미 끝난 관계의 형식을 유지하고 있어요. 서로에게 맞는 거리를 다시 정해요.' },
+        mind: { u: '옷장과 마음의 서랍을 함께 비워요. 버리면 시원해지는 게 있어요.', r: '잃은 것을 세고 있어요. 남은 것을 세는 연습이 필요해요.' },
+        newyear: { u: '2027년은 새로 시작하기 좋은 해예요. 다만 시작 전에 하나를 끝내야 해요.', r: '새해 다짐을 새로 쓰기 전에 지난해 미완의 일을 정리해요. 미완은 무게예요.' }
+      }
+    },
+    {
+      n: 14, roman: 'XIV', ko: '절제', en: 'TEMPERANCE',
+      ku: ['조율', '절제', '회복'], kr: ['과함', '조급', '균형 상실'],
+      q: '지금 나의 하루에서, 줄이면 오히려 잘 돌아갈 것은 무엇인가요?',
+      t: {
+        general: { u: '섞어서 조율하는 시기예요. 극단 대신 중간을 찾아요.', r: '한쪽으로 너무 쏠려 있어요. 줄이는 것이 아니라 되돌리는 거예요.' },
+        work: { u: '속도와 완성도의 균형을 잡아요. 80%에서 공유하고 함께 다듬어요.', r: '일이 몰아쳐서 생활이 무너졌어요. 시간표에 빈칸을 먼저 넣어요.' },
+        relation: { u: '감정의 온도를 조절하세요. 뜨겁지도 차갑지도 않은 온도가 오래 가요.', r: '한 번에 다 해결하려 하지 마세요. 한 가지씩 다뤄요.' },
+        mind: { u: '수면과 식사가 회복의 절반이에요. 오늘은 일찍 자는 것만 해요.', r: '쉬는 것도 과하면 피로가 돼요. 쉼에도 시간을 정해요.' },
+        newyear: { u: '2027년에는 지속 가능한 속도를 찾는 게 목표예요. 무리한 계획은 오래 못 가요.', r: '올해 계획에 여백이 없어요. 쉬는 날을 먼저 정하고 일정을 채워요.' }
+      }
+    },
+    {
+      n: 15, roman: 'XV', ko: '악마', en: 'THE DEVIL',
+      ku: ['집착', '유혹', '반복'], kr: ['자각', '해방', '결심'],
+      q: '지금 “어쩔 수 없다”고 말하는 것 중, 사실은 내가 고르고 있는 것은 무엇인가요?',
+      t: {
+        general: { u: '끊고 싶은데 자꾸 손이 가는 게 있어요. 의지보다 환경을 바꿔요.', r: '이미 알아차렸어요. 알아차린 사람은 끊을 수 있어요.' },
+        work: { u: '돈이나 인정에 매달려 결정하고 있진 않나요? 조건을 다시 확인해요.', r: '싫은 일을 관성으로 계속하고 있어요. 왜 하는지 물어보세요.' },
+        relation: { u: '좋아서 참는 것과 무서워서 참는 것은 달라요. 어느 쪽인지 봐요.', r: '떠나야 할 관계인데 미련이 발목을 잡아요. 한 걸음씩 거리를 둬요.' },
+        mind: { u: '습관은 나를 탓해서 끊기지 않아요. 한 번 할 기회를 없애는 게 빨라요.', r: '끊으려는 마음이 생겼어요. 오늘 하루만 참아보고 그걸 기록해요.' },
+        newyear: { u: '2027년에 끊을 습관 하나를 정해요. 목표보다 제거가 성과예요.', r: '작년에 끊겠다고 한 것이 아직 남아 있어요. 벌칙이 아니라 구조를 바꿔요.' }
+      }
+    },
+    {
+      n: 16, roman: 'XVI', ko: '탑', en: 'THE TOWER',
+      ku: ['균열', '정직', '재건'], kr: ['회피', '지연', '내부의 균열'],
+      q: '지금 무너질까 봐 두려운 것 중, 사실은 이미 금이 간 것은 무엇인가요?',
+      t: {
+        general: { u: '무너지는 게 아니라 틀어져 있던 것이 드러나는 거예요. 정직하게 보면 다시 세울 수 있어요.', r: '이상할 정도로 조용하다면 문제를 덮고 있는 거예요. 먼저 꺼내 놓아요.' },
+        work: { u: '문제를 일찍 인정하는 팀이 오래 갑니다. 지금 말하면 수습이 쉬워요.', r: '작은 균열을 넘기고 있어요. 이번 주에 그 한 가지를 점검해요.' },
+        relation: { u: '터뜨리지 않으려고 덮어둔 이야기가 있어요. 조심스럽게 꺼내봐요.', r: '싸우지 않는 게 평화는 아니에요. 말하지 않은 것들이 쌓였어요.' },
+        mind: { u: '무너진 계획을 다시 세우면 이전보다 단단해져요. 뼈대부터 봐요.', r: '불안을 감추느라 더 지쳤어요. 불안하다고 말해도 됩니다.' },
+        newyear: { u: '2027년은 새판을 짜는 해예요. 지난 틀을 그대로 쓰지 않아요.', r: '없던 일처럼 넘긴 작년의 문제를 정리해야 해요. 미루면 다시 옵니다.' }
+      }
+    },
+    {
+      n: 17, roman: 'XVII', ko: '별', en: 'THE STAR',
+      ku: ['소망', '회복', '영감'], kr: ['실망', '회의', '방향 상실'],
+      q: '지금 포기하려는 것에서, 정말 원했던 부분은 어디까지인가요?',
+      t: {
+        general: { u: '회복이 시작됐어요. 크게 바꾸지 않아도 조금씩 밝아져요.', r: '기대했던 만큼 안 돼서 마음이 식었어요. 기대를 낮추는 것과 포기하는 것은 달라요.' },
+        work: { u: '하고 싶은 일을 다시 말해보세요. 그게 오래 가는 동력이에요.', r: '성과가 안 보여 의욕이 꺾였어요. 작은 성공을 일부러 만들어요.' },
+        relation: { u: '좋아하는 마음을 표현할 때예요. 서툴러도 진심이 통합니다.', r: '상처 뒤에 마음을 닫았어요. 다 열지 않아도 한 사람에게는 열어봐요.' },
+        mind: { u: '밤에 떠오른 아이디어를 적어두세요. 아침에 다시 보면 쓸 만해요.', r: '스스로에게 실망한 마음이 커요. 실망은 기대가 있었다는 증거예요.' },
+        newyear: { u: '2027년에 이루고 싶은 것을 구체적으로 적어보세요. 막연하면 안 움직여요.', r: '작년 소원이 안 이뤄졌다고 새 소원을 포기하지 마세요. 조건을 바꿔 다시 써요.' }
+      }
+    },
+    {
+      n: 18, roman: 'XVIII', ko: '달', en: 'THE MOON',
+      ku: ['불확실', '직관', '상상'], kr: ['혼란', '불안', '오해'],
+      q: '지금 불안하게 만드는 것 중, 실제로 확인해본 것은 몇 개인가요?',
+      t: {
+        general: { u: '모르는 채로 가야 하는 구간이에요. 확신이 생길 때까지 멈추지 말고 걸어요.', r: '어둠이 만든 그림자를 사실로 착각하고 있어요. 확인할 수 있는 것부터 확인해요.' },
+        work: { u: '정보가 부족해요. 결정 전에 한 번 더 확인하고, 모르는 건 모른다고 말해요.', r: '소문과 추측이 판단을 흐리고 있어요. 원본 자료를 봐요.' },
+        relation: { u: '상대의 마음이 잘 안 보여요. 추측하지 말고 물어봐요.', r: '오해가 쌓였어요. 지금 풀지 않으면 더 굳어요.' },
+        mind: { u: '불안은 위험 신호가 아니라 관심의 표시예요. 무엇이 걱정인지 구체적으로 적어요.', r: '잠을 설치고 있어요. 생각을 정리할 시간을 낮으로 옮겨요.' },
+        newyear: { u: '2027년 계획의 윤곽이 아직 흐려도 괜찮아요. 방향만 정해두면 됩니다.', r: '불확실하다는 이유로 아무것도 정하지 못했어요. 되돌릴 수 있는 작은 결정부터 해요.' }
+      }
+    },
+    {
+      n: 19, roman: 'XIX', ko: '태양', en: 'THE SUN',
+      ku: ['기쁨', '성취', '명료'], kr: ['과시', '지연된 기쁨', '흐림'],
+      q: '지금 잘 되고 있는데도 인정하지 않고 있는 것은 무엇인가요?',
+      t: {
+        general: { u: '밝은 시기예요. 잘 된 일을 스스로 인정해줘요.', r: '기쁨을 미루고 있어요. 다 끝나면 웃겠다는 계획은 잘 안 지켜져요.' },
+        work: { u: '성과를 드러내세요. 겸손과 숨김은 달라요.', r: '좋은 결과인데 흠만 보고 있어요. 잘된 것을 먼저 세어요.' },
+        relation: { u: '표정이 밝으면 관계도 밝아져요. 오늘 만나는 사람에게 먼저 웃어요.', r: '기분이 가라앉아 말이 줄었어요. 무기력은 감정이 아니라 상태일 수 있어요.' },
+        mind: { u: '햇빛을 쬐고 밖을 걸어요. 기분은 몸에서 올라옵니다.', r: '잘 지내야 한다는 압박이 있어요. 아픈 날도 있는 게 정상이에요.' },
+        newyear: { u: '2027년은 성취를 확인하는 해가 될 수 있어요. 지난 1년의 성과를 눈에 보이게 정리해요.', r: '기대가 커서 시작이 무거워요. 작게 시작해서 웃을 일을 먼저 만들어요.' }
+      }
+    },
+    {
+      n: 20, roman: 'XX', ko: '심판', en: 'JUDGEMENT',
+      ku: ['깨달음', '재기', '결산'], kr: ['자기비판', '회피', '미루기'],
+      q: '지금 자신에게 내리고 있는 판결에서, 사실만 남기면 무엇이 남나요?',
+      t: {
+        general: { u: '지나간 일이 답을 줍니다. 한 번 되돌아보고 결정해요.', r: '자신을 심판만 하고 있어요. 판결 대신 다음 행동을 정해요.' },
+        work: { u: '지난 프로젝트를 정리해 다음을 준비하세요. 회고가 가장 빠른 성장이에요.', r: '실패를 오래 곱씹고 있어요. 원인 하나만 뽑고 넘어가요.' },
+        relation: { u: '다시 연락할 이유가 있다면 연락하세요. 늦었다고 생각할 때가 이르기도 해요.', r: '상대를 심판하는 마음이 커져 있어요. 기준을 말로 꺼내놓아요.' },
+        mind: { u: '미뤄둔 것이 마음에 남아 있어요. 하나만 끝내면 가벼워져요.', r: '후회는 정보예요. 같은 선택을 안 하면 그것으로 충분해요.' },
+        newyear: { u: '2027년은 재도전에 좋아요. 지난번에 안 됐던 이유를 적고 다시 시도해요.', r: '작년의 실패를 자책으로만 남기지 마세요. 다음 시도의 조건으로 바꿔요.' }
+      }
+    },
+    {
+      n: 21, roman: 'XXI', ko: '세계', en: 'THE WORLD',
+      ku: ['완성', '통합', '여행'], kr: ['마무리 부족', '미완', '닫지 못함'],
+      q: '거의 다 끝났는데 마지막 한 걸음만 남겨둔 일은 무엇인가요?',
+      t: {
+        general: { u: '한 주기가 끝나요. 끝을 인정해야 다음이 시작돼요.', r: '거의 다 됐는데 마지막 한 걸음이 남았어요. 마무리하세요.' },
+        work: { u: '완성된 것을 알리고 다음 단계로 넘어가요. 계속 다듬는 건 성장이 아니에요.', r: '마지막 보고와 정산이 밀렸어요. 오늘 끝내면 새 일을 시작할 수 있어요.' },
+        relation: { u: '관계가 성숙했어요. 함께 더 넓은 경험을 해보세요.', r: '마음을 닫은 채 마무리하지 못한 관계가 있어요. 한 번 정리해두면 편해져요.' },
+        mind: { u: '정리된 상태를 만들면 마음이 편해져요. 청소 하나가 그 시작이에요.', r: '완벽해지면 시작하려는 마음이 발목을 잡아요. 미완으로도 충분해요.' },
+        newyear: { u: '2027년은 지난 3년을 하나로 묶는 해예요. 경험을 정리해 이름을 붙여요.', r: '끝내지 못한 것들이 새 계획을 붙잡아요. 먼저 하나를 마감해요.' }
+      }
+    }
+  ];
+
+  var THEMES = ['general', 'work', 'relation', 'mind', 'newyear'];
+  var THEME_NAME = { general: '종합', work: '일·커리어', relation: '관계·소통', mind: '마음', newyear: '2027 새해' };
+  var POS = ['과거', '현재', '앞으로'];
+  var DECK12 = [0, 1, 3, 4, 6, 7, 8, 10, 13, 17, 19, 21];
+
+  var SPREAD_FLOW = {
+    general: '세 장을 나란히 놓고 보면 과거의 「{A}」가 지금의 「{B}」로 이어지고, 앞으로는 「{C}」 쪽으로 열려요. 지금 필요한 건 새로운 결심이라기보다, 이미 마음속에 있는 것을 실행에 옮기는 일이에요.',
+    work: '일의 흐름으로 읽으면 과거의 「{A}」가 지금의 「{B}」를 만들었고, 다음은 「{C}」예요. 우선순위를 하나로 좁히고 그 하나를 끝내는 데 다음 몇 주를 쓰면 좋겠어요.',
+    relation: '관계의 흐름으로 읽으면 「{A}」에서 출발해 지금 「{B}」에 와 있고, 앞으로는 「{C}」로 가는 길이에요. 대화를 늘리기보다 한 번 제대로 말하는 편이 빠릅니다.',
+    mind: '마음의 흐름으로 읽으면 「{A}」가 지금의 「{B}」로 이어지고, 앞으로는 「{C}」 쪽으로 기울어요. 감정을 억지로 정리하려 애쓰지 말고 지나가게 두어도 괜찮아요.',
+    newyear: '2027년으로 이어 붙이면 「{A}」가 지금의 「{B}」를 거쳐 「{C}」로 갑니다. 올해 하나만 정한다면, 세 번째 카드의 말이 가장 솔직한 힌트예요.'
+  };
+  var SPREAD_Q = {
+    general: '세 장을 한 문장으로 말한다면, 무엇은 잃어도 괜찮고 무엇은 지키고 싶나요?',
+    work: '이 흐름에서 다음 3개월 안에 끝내야 할 한 가지는 무엇인가요?',
+    relation: '과거의 이 자국이 지금 대화를 가로막고 있는 부분은 무엇인가요?',
+    mind: '지금 마음이 원하는 것과 실제로 하고 있는 일이 어긋난 지점은 어디인가요?',
+    newyear: '2027년 12월에 돌아보며 “이걸 했더니 좋았다”고 말하게 하고 싶은 한 가지는 무엇인가요?'
+  };
+
+  /* ── 저장 ────────────────────────────────────────────────────────────── */
+  function load(key, fallback) {
+    try {
+      var v = localStorage.getItem(key);
+      return v === null ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  var state = {
+    mode: load('tarot.mode', 'one') === 'three' ? 'three' : 'one',
+    deckSize: load('tarot.deckSize', '22') === '12' ? '12' : '22',
+    allowRev: load('tarot.allowRev', 'true') !== 'false',
+    theme: THEME_NAME[load('tarot.theme', 'general')] ? load('tarot.theme', 'general') : 'general',
+    deal: [],
+    picks: [],
+    history: [],
+    sheet: null,
+    spreadLogged: false,
+    hi: -1
+  };
+  (function loadHistory() {
+    try {
+      var raw = JSON.parse(load('tarot.history', '[]'));
+      if (Array.isArray(raw)) state.history = raw.filter(function (e) { return e && Array.isArray(e.cards); }).slice(0, 15);
+    } catch (e) { state.history = []; }
+  })();
+
+  /* ── 요소 ────────────────────────────────────────────────────────────── */
+  var board = document.getElementById('board');
+  var boardWrap = document.getElementById('boardWrap');
+  var sheet = document.getElementById('sheet');
+  var panel = document.getElementById('panel');
+  var panelBody = document.getElementById('panelBody');
+  var toastEl = document.getElementById('toast');
+  var liveEl = document.getElementById('live');
+  var cta = document.getElementById('spreadCta');
+  var cardEls = [];
+  var numBuf = '';
+  var numTimer = null;
+  var toastTimer = null;
+
+  /* ── 작은 도구 ───────────────────────────────────────────────────────── */
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+  function announce(msg) { liveEl.textContent = msg; }
+
+  /* ── 카드 그리기 ─────────────────────────────────────────────────────── */
+  function tarotHTML(card, rev) {
+    return '<span class="t-frame" aria-hidden="true"></span>' +
+      '<span class="t-num">' + esc(card.roman) + '</span>' +
+      '<span class="t-art"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#arc-' + card.n + '"></use></svg></span>' +
+      '<span class="t-name">' + esc(card.ko) + '</span>' +
+      '<span class="t-en">' + esc(card.en) + '</span>' +
+      (rev ? '<span class="t-rev">역방향</span>' : '');
+  }
+
+  function cardHTML(slot, i) {
+    return '<button class="card" type="button" data-i="' + i + '" style="--i:' + Math.min(i, 18) + '" aria-label="' + (i + 1) + '번 카드, 뒷면">' +
+      '<span class="inner">' +
+        '<span class="face back">' +
+          '<span class="bk-line" aria-hidden="true"></span>' +
+          '<svg class="bk-rose" viewBox="0 0 100 150" aria-hidden="true"><use href="#bk-rose"></use></svg>' +
+          '<span class="bk-num">' + (i + 1) + '</span>' +
+          '<span class="bk-gem tl" aria-hidden="true"></span><span class="bk-gem tr" aria-hidden="true"></span>' +
+          '<span class="bk-gem bl" aria-hidden="true"></span><span class="bk-gem br" aria-hidden="true"></span>' +
+        '</span>' +
+        '<span class="face front tarot' + (slot.rev ? ' rev' : '') + '">' + tarotHTML(TAROT[slot.n], slot.rev) + '</span>' +
+      '</span>' +
+      '<span class="stamp" aria-hidden="true"></span>' +
+    '</button>';
+  }
+
+  function renderBoard() {
+    board.innerHTML = state.deal.map(cardHTML).join('');
+    cardEls = Array.prototype.slice.call(board.children);
+    applyLayout();
+  }
+
+  function applyLayout() {
+    var n = state.deal.length;
+    if (!n) return;
+    var rect = boardWrap.getBoundingClientRect();
+    var cs = getComputedStyle(boardWrap);
+    var W = rect.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var H = rect.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    if (W < 60 || H < 60) return;
+    var RATIO = 0.615;
+    var best = null;
+    for (var cols = 2; cols <= 12; cols++) {
+      var rows = Math.ceil(n / cols);
+      var gap = Math.max(5, Math.min(16, W * 0.009));
+      var cw = Math.min((W - gap * (cols - 1)) / cols, ((H - gap * (rows - 1)) / rows) * RATIO);
+      if (cw > 0 && (!best || cw > best.cw)) best = { cw: cw, gap: gap };
+    }
+    if (!best) return;
+    best.cw = Math.min(best.cw, 232);
+    board.style.setProperty('--cw', best.cw.toFixed(2) + 'px');
+    board.style.setProperty('--gap', best.gap.toFixed(2) + 'px');
+  }
+
+  /* ── 덱 다루기 ───────────────────────────────────────────────────────── */
+  function shuffleIds(ids) {
+    var a = ids.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function newDeal() {
+    var ids = state.deckSize === '22' ? TAROT.map(function (c) { return c.n; }) : DECK12.slice();
+    var order = shuffleIds(ids);
+    state.deal = order.map(function (n) {
+      return { n: n, rev: state.allowRev && Math.random() < 0.5 };
+    });
+    state.picks = [];
+    state.spreadLogged = false;
+    showCta(false);
+  }
+  function shuffleDeck() {
+    newDeal();
+    closeSheet();
+    renderBoard();
+    announce('카드를 새로 섞었어요.');
+  }
+
+  /* ── 뽑기 ────────────────────────────────────────────────────────────── */
+  function pick(i) {
+    var el = cardEls[i];
+    if (!el) return;
+    el.classList.add('flipped');
+    el.setAttribute('aria-label', (i + 1) + '번 카드, ' + TAROT[state.deal[i].n].ko);
+    state.picks.push(i);
+    if (state.mode === 'three') {
+      var pos = state.picks.length - 1;
+      var st = el.querySelector('.stamp');
+      if (st) st.textContent = (pos + 1) + ' ' + POS[pos];
+      el.classList.add('stamped');
+    }
+  }
+  function unpick(i) {
+    var el = cardEls[i];
+    if (!el) return;
+    el.classList.remove('flipped', 'stamped');
+    el.setAttribute('aria-label', (i + 1) + '번 카드, 뒷면');
+    var at = state.picks.indexOf(i);
+    if (at > -1) state.picks.splice(at, 1);
+  }
+
+  function tapCard(i) {
+    var el = cardEls[i];
+    if (!el) return;
+    if (el.classList.contains('flipped')) {
+      if (state.mode === 'three' && state.picks.length === 3) { openSpread(); }
+      else { openOne(i, false, state.picks.indexOf(i)); }
+      return;
+    }
+    if (state.mode === 'one') {
+      if (state.picks.length) unpick(state.picks[0]);
+      pick(i);
+      announce(TAROT[state.deal[i].n].ko + ', ' + (state.deal[i].rev ? '역방향' : '정방향'));
+      setTimeout(function () {
+        if (state.picks[0] === i) openOne(i, true, null);
+      }, 430);
+    } else {
+      if (state.picks.length >= 3) {
+        toast('3장을 다 뽑았어요. 「다시 덮기」로 새로 시작해요.');
+        return;
+      }
+      pick(i);
+      var pos = state.picks.length - 1;
+      announce(POS[pos] + ' 자리, ' + TAROT[state.deal[i].n].ko);
+      if (state.picks.length === 3) {
+        showCta(true);
+        setTimeout(function () { if (state.picks.length === 3) openSpread(); }, 880);
+      }
+    }
+  }
+
+  function revealAll() {
+    for (var i = 0; i < cardEls.length; i++) {
+      (function (k) {
+        setTimeout(function () {
+          var el = cardEls[k];
+          if (!el || el.classList.contains('flipped')) return;
+          el.classList.add('flipped');
+          el.setAttribute('aria-label', (k + 1) + '번 카드, ' + TAROT[state.deal[k].n].ko);
+        }, k * 34);
+      })(i);
+    }
+    announce('모든 카드를 공개했어요.');
+  }
+
+  function resetBoard() {
+    for (var i = 0; i < cardEls.length; i++) {
+      var el = cardEls[i];
+      if (!el) continue;
+      el.classList.remove('flipped', 'stamped');
+      el.setAttribute('aria-label', (i + 1) + '번 카드, 뒷면');
+    }
+    state.picks = [];
+    state.spreadLogged = false;
+    showCta(false);
+    closeSheet();
+  }
+
+  function showCta(on) {
+    cta.hidden = !on;
+    boardWrap.classList.toggle('has-cta', !!on);
+    applyLayout();
+  }
+
+  /* ── 해석 패널 ───────────────────────────────────────────────────────── */
+  function themeChips() {
+    return '<div class="rd-themes" role="group" aria-label="해석 테마">' +
+      THEMES.map(function (t) {
+        return '<button type="button" class="chip' + (t === state.theme ? ' on' : '') + '" data-theme="' + t + '">' + THEME_NAME[t] + '</button>';
+      }).join('') +
+      '</div>';
+  }
+  function kwChips(card, rev) {
+    var ks = rev ? card.kr : card.ku;
+    var out = ks.map(function (k) {
+      return '<span' + (rev ? ' class="rev"' : '') + '>' + esc(k) + '</span>';
+    }).join('');
+    return '<div class="rd-kw">' + out + '</div>';
+  }
+
+  function readingHTML(idx, pos) {
+    var slot = state.deal[idx];
+    if (!slot) return '';
+    var card = TAROT[slot.n];
+    var rev = slot.rev;
+    var theme = state.theme;
+    var posLine = (pos !== null && pos !== undefined && pos >= 0)
+      ? '<div class="rd-pos">' + (pos + 1) + ' · ' + POS[pos] + ' 자리</div>' : '';
+    return '<div class="rd-head">' +
+        '<div class="rd-card"><div class="tarot' + (rev ? ' rev' : '') + '">' + tarotHTML(card, rev) + '</div></div>' +
+        '<div class="rd-meta">' + posLine +
+          '<div class="rd-titlerow"><h2 class="rd-title">' + esc(card.ko) + '</h2>' +
+          (rev ? '<span class="rd-rev">역방향</span>' : '') + '</div>' +
+          '<div class="rd-en">' + esc(card.en) + '</div>' +
+          kwChips(card, rev) +
+        '</div>' +
+      '</div>' +
+      '<div class="rd-body">' +
+        '<div class="rd-theme">' + THEME_NAME[theme] + ' 해석' + (rev ? ' · 역방향' : '') + '</div>' +
+        '<p class="rd-text">' + esc(card.t[theme][rev ? 'r' : 'u']) + '</p>' +
+      '</div>' +
+      '<div class="rd-q"><span>스스로에게</span><p>' + esc(card.q) + '</p></div>' +
+      themeChips() +
+      '<div class="panel-actions">' +
+        '<button type="button" class="btn" data-close>닫기</button>' +
+        '<button type="button" class="btn primary" data-act="shuffle-close">새로 뽑기</button>' +
+      '</div>';
+  }
+
+  function spreadHTML(idxs) {
+    var slots = idxs.map(function (i) { return state.deal[i]; }).filter(Boolean);
+    if (slots.length < 3) return '';
+    var cards = slots.map(function (s) { return TAROT[s.n]; });
+    var theme = state.theme;
+    var keyOf = function (s) { var c = TAROT[s.n]; return (s.rev ? c.kr : c.ku)[0]; };
+    var flow = SPREAD_FLOW[theme]
+      .replace('{A}', keyOf(slots[0])).replace('{B}', keyOf(slots[1])).replace('{C}', keyOf(slots[2]));
+    return '<div class="sp-head">' +
+        '<h2 class="panel-title">과거 · 현재 · 앞으로</h2>' +
+        '<p class="panel-sub">' + THEME_NAME[theme] + ' 해석 · ' + cards.map(function (c) { return c.ko; }).join(' · ') + '</p>' +
+      '</div>' +
+      '<div class="sp-cards">' +
+        slots.map(function (s, k) {
+          return '<div class="sp-item" data-k="' + k + '">' +
+            '<div class="sp-label">' + (k + 1) + ' ' + POS[k] + '</div>' +
+            '<div class="tarot' + (s.rev ? ' rev' : '') + '">' + tarotHTML(cards[k], s.rev) + '</div>' +
+            '<div class="sp-name">' + esc(cards[k].ko) + (s.rev ? ' <em>역방향</em>' : '') + '</div>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+      themeChips() +
+      '<div class="sp-flow"><h3>이어지는 흐름</h3><p>' + esc(flow) + '</p></div>' +
+      '<div class="rd-q"><span>스스로에게</span><p>' + esc(SPREAD_Q[theme]) + '</p></div>' +
+      '<div class="sp-divider"><span>카드별 해석</span></div>' +
+      '<div class="sp-reads">' +
+        slots.map(function (s, k) {
+          return '<section class="sp-read" data-k="' + k + '">' +
+            '<h3><span>' + POS[k] + '</span>' + esc(cards[k].ko) + (s.rev ? ' <em>역방향</em>' : '') + '</h3>' +
+            kwChips(cards[k], s.rev) +
+            '<p>' + esc(cards[k].t[theme][s.rev ? 'r' : 'u']) + '</p>' +
+          '</section>';
+        }).join('') +
+      '</div>' +
+      '<div class="panel-actions">' +
+        '<button type="button" class="btn" data-close>닫기</button>' +
+        '<button type="button" class="btn primary" data-act="shuffle-close">새로 뽑기</button>' +
+      '</div>';
+  }
+
+  function logHTML() {
+    var rows = state.history.map(function (e) {
+      var names = e.cards.map(function (c) {
+        var card = TAROT[c.n];
+        if (!card) return '';
+        return esc(card.ko) + (c.rev ? ' <em>(역)</em>' : '');
+      }).filter(Boolean).join(' · ');
+      return '<div class="log-row">' +
+        '<span class="log-when">' + esc(whenText(e.t)) + '</span>' +
+        '<span class="log-cards">' + names + '</span>' +
+        '<span class="log-theme">' + (e.mode === 'three' ? '3장 · ' : '') + (THEME_NAME[e.theme] || '') + '</span>' +
+      '</div>';
+    }).join('');
+    return '<div class="sp-head">' +
+        '<h2 class="panel-title">최근 기록</h2>' +
+        '<p class="panel-sub">최근 15회까지 남아 있어요.</p>' +
+      '</div>' +
+      (rows ? '<div class="log-list">' + rows + '</div>' : '<div class="log-empty">아직 기록이 없어요.<br>카드를 한 장 뽑아보세요.</div>') +
+      '<div class="panel-actions">' +
+        (state.history.length ? '<button type="button" class="btn ghost" id="clearLog">기록 지우기</button>' : '') +
+        '<button type="button" class="btn" data-close>닫기</button>' +
+      '</div>';
+  }
+
+  function whenText(t) {
+    var d = new Date(t);
+    if (isNaN(d.getTime())) return '';
+    var p = function (v) { return (v < 10 ? '0' : '') + v; };
+    return (d.getMonth() + 1) + '.' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  function renderSheet() {
+    if (!state.sheet) return;
+    var sv = panel.scrollTop;
+    var kind = state.sheet.kind;
+    if (kind === 'one') {
+      panel.classList.remove('wide', 'narrow');
+      panelBody.innerHTML = readingHTML(state.sheet.idx, state.sheet.pos);
+    } else if (kind === 'spread') {
+      panel.classList.remove('narrow');
+      panel.classList.add('wide');
+      panelBody.innerHTML = spreadHTML(state.sheet.idxs);
+      state.hi = -1;
+      markHi();
+    } else {
+      panel.classList.remove('wide');
+      panel.classList.add('narrow');
+      panelBody.innerHTML = logHTML();
+    }
+    panel.scrollTop = sv;
+  }
+
+  function showSheet() {
+    sheet.hidden = false;
+    document.body.classList.add('sheet-open');
+    var x = panel.querySelector('.panel-x');
+    if (x) x.focus({ preventScroll: true });
+  }
+
+  function openOne(idx, isNew, pos) {
+    state.sheet = { kind: 'one', idx: idx, pos: (pos === undefined ? null : pos) };
+    renderSheet();
+    if (sheet.hidden) { panel.scrollTop = 0; }
+    showSheet();
+    if (isNew) logDraw('one', [idx]);
+  }
+
+  function openSpread() {
+    if (state.picks.length < 3) return;
+    var idxs = state.picks.slice(0, 3);
+    state.sheet = { kind: 'spread', idxs: idxs };
+    renderSheet();
+    if (sheet.hidden) { panel.scrollTop = 0; }
+    showSheet();
+    if (!state.spreadLogged) { logDraw('three', idxs); state.spreadLogged = true; }
+  }
+
+  function openLog() {
+    state.sheet = { kind: 'log' };
+    renderSheet();
+    if (sheet.hidden) panel.scrollTop = 0;
+    showSheet();
+  }
+
+  function closeSheet() {
+    if (sheet.hidden) { state.sheet = null; return; }
+    sheet.hidden = true;
+    state.sheet = null;
+    panelBody.innerHTML = '';
+    document.body.classList.remove('sheet-open');
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  }
+
+  function markHi() {
+    var items = panel.querySelectorAll('.sp-item');
+    var reads = panel.querySelectorAll('.sp-read');
+    for (var i = 0; i < items.length; i++) items[i].classList.toggle('hi', i === state.hi);
+    for (var j = 0; j < reads.length; j++) reads[j].classList.toggle('hi', j === state.hi);
+  }
+  function moveHi(delta) {
+    state.hi = Math.max(0, Math.min(2, state.hi + delta));
+    markHi();
+    var read = panel.querySelector('.sp-read[data-k="' + state.hi + '"]');
+    if (read) read.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  /* ── 기록 ────────────────────────────────────────────────────────────── */
+  function logDraw(kind, idxs) {
+    var entry = {
+      t: Date.now(),
+      mode: kind === 'three' ? 'three' : 'one',
+      theme: state.theme,
+      deck: state.deckSize,
+      cards: idxs.map(function (i, k) {
+        var s = state.deal[i];
+        return { n: s.n, rev: s.rev, pos: kind === 'three' ? k : 0 };
+      })
+    };
+    state.history.unshift(entry);
+    state.history = state.history.slice(0, 15);
+    save('tarot.history', JSON.stringify(state.history));
+  }
+
+  /* ── 설정 ────────────────────────────────────────────────────────────── */
+  function syncControls() {
+    var i, list;
+    list = document.querySelectorAll('[data-mode]');
+    for (i = 0; i < list.length; i++) list[i].classList.toggle('on', list[i].dataset.mode === state.mode);
+    list = document.querySelectorAll('[data-deck]');
+    for (i = 0; i < list.length; i++) list[i].classList.toggle('on', list[i].dataset.deck === state.deckSize);
+    list = document.querySelectorAll('[data-rev]');
+    for (i = 0; i < list.length; i++) list[i].classList.toggle('on', (list[i].dataset.rev === 'true') === state.allowRev);
+    list = document.querySelectorAll('[data-theme]');
+    for (i = 0; i < list.length; i++) list[i].classList.toggle('on', list[i].dataset.theme === state.theme);
+  }
+
+  function setMode(m) {
+    if (m !== 'one' && m !== 'three') return;
+    if (state.mode === m) return;
+    state.mode = m;
+    save('tarot.mode', m);
+    syncControls();
+    shuffleDeck();
+    toast(m === 'three' ? '3장 뽑기 · 카드를 세 장 골라보세요.' : '1장 뽑기 · 카드를 한 장 골라보세요.');
+  }
+  function setDeck(d) {
+    if (d !== '22' && d !== '12') return;
+    if (state.deckSize === d) return;
+    state.deckSize = d;
+    save('tarot.deckSize', d);
+    syncControls();
+    shuffleDeck();
+    toast(d === '12' ? '12장 간편판으로 바꿨어요.' : '22장 메이저로 바꿨어요.');
+  }
+  function setRev(allow) {
+    if (state.allowRev === allow) return;
+    state.allowRev = allow;
+    save('tarot.allowRev', allow ? 'true' : 'false');
+    syncControls();
+    if (!allow) {
+      for (var i = 0; i < state.deal.length; i++) state.deal[i].rev = false;
+    }
+    closeSheet();
+    resetBoard();
+    renderBoard();
+    toast(allow ? '정·역방향으로 섞어요.' : '정방향 카드만 나와요.');
+  }
+  function setTheme(t) {
+    if (!THEME_NAME[t] || state.theme === t) return;
+    state.theme = t;
+    save('tarot.theme', t);
+    syncControls();
+    if (state.sheet) {
+      renderSheet();
+      if (state.sheet.kind === 'spread') markHi();
+    }
+    toast('해석 테마 · ' + THEME_NAME[t]);
+  }
+
+  /* ── 입력 ────────────────────────────────────────────────────────────── */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var close = t.closest('[data-close]');
+    if (close) { closeSheet(); return; }
+    var cardBtn = t.closest('.card');
+    if (cardBtn) { tapCard(parseInt(cardBtn.dataset.i, 10)); return; }
+    var mode = t.closest('[data-mode]');
+    if (mode) { setMode(mode.dataset.mode); return; }
+    var deck = t.closest('[data-deck]');
+    if (deck) { setDeck(deck.dataset.deck); return; }
+    var rev = t.closest('[data-rev]');
+    if (rev) { setRev(rev.dataset.rev === 'true'); return; }
+    var theme = t.closest('[data-theme]');
+    if (theme) { setTheme(theme.dataset.theme); return; }
+    if (t.closest('#clearLog')) { clearHistory(); return; }
+    var act = t.closest('[data-act]');
+    if (!act) return;
+    var a = act.dataset.act;
+    if (a === 'shuffle') { shuffleDeck(); toast('카드를 섞었어요.'); }
+    else if (a === 'reveal') { revealAll(); }
+    else if (a === 'reset') { resetBoard(); toast('카드를 다시 덮었어요.'); }
+    else if (a === 'log') { openLog(); }
+    else if (a === 'spread') { openSpread(); }
+    else if (a === 'shuffle-close') { shuffleDeck(); toast('새로 섞었어요. 카드를 골라보세요.'); }
+  });
+
+  function clearHistory() {
+    var btn = document.getElementById('clearLog');
+    if (!btn) return;
+    if (btn.dataset.armed !== '1') {
+      btn.dataset.armed = '1';
+      btn.textContent = '한 번 더 누르면 지워져요';
+      btn.classList.remove('ghost');
+      setTimeout(function () {
+        if (btn && btn.dataset.armed === '1') {
+          btn.dataset.armed = '';
+          btn.textContent = '기록 지우기';
+          btn.classList.add('ghost');
+        }
+      }, 3200);
+      return;
+    }
+    state.history = [];
+    try { localStorage.removeItem('tarot.history'); } catch (e) {}
+    renderSheet();
+    toast('기록을 지웠어요.');
+  }
+
+  function commitNum() {
+    clearTimeout(numTimer);
+    numTimer = null;
+    var raw = numBuf;
+    numBuf = '';
+    if (!raw) return;
+    var n = parseInt(raw, 10);
+    if (!isFinite(n) || n < 1 || n > state.deal.length) { toast('1번부터 ' + state.deal.length + '번까지 있어요.'); return; }
+    tapCard(n - 1);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (!sheet.hidden) { e.preventDefault(); closeSheet(); }
+      return;
+    }
+    if (!sheet.hidden) {
+      if (state.sheet && state.sheet.kind === 'spread' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        e.preventDefault();
+        moveHi(e.key === 'ArrowRight' ? 1 : -1);
+      }
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (k === 's' || k === 'S') { e.preventDefault(); shuffleDeck(); toast('카드를 섞었어요.'); }
+    else if (k === 'r' || k === 'R') { e.preventDefault(); resetBoard(); toast('카드를 다시 덮었어요.'); }
+    else if (k === 'Enter') { if (numBuf) { e.preventDefault(); commitNum(); } }
+    else if (/^[0-9]$/.test(k)) {
+      e.preventDefault();
+      numBuf = (numBuf + k).slice(-2);
+      clearTimeout(numTimer);
+      numTimer = setTimeout(commitNum, 720);
+    }
+  });
+
+  window.addEventListener('resize', applyLayout);
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () { applyLayout(); }).observe(boardWrap);
+  }
+
+  /* ── 시작 ────────────────────────────────────────────────────────────── */
+  syncControls();
+  state.deal = [];
+  newDeal();
+  renderBoard();
+  requestAnimationFrame(applyLayout);
+  window.addEventListener('load', applyLayout);
+})();
+</script>
+
+<script id="pwa-sw-register">
+/* PWA: 서비스 워커 등록 (오프라인 실행). 실패해도 앱은 그대로 동작. */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function (err) {
+      if (window.console && console.warn) console.warn('SW registration skipped:', err);
+    });
+  });
+}
+</script>
+</body>
+</html>
